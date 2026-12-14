@@ -288,3 +288,16 @@ textarea.input { min-height: 90px; resize: vertical; }
   .add-card { width: 200px; min-height: 0; padding: 12px; gap: 8px; }
   .add-card .plus { width: 44px; height: 44px; font-size: 24px; }
 }
+
+/* ---------- Option B preview (?tray=float): card tray floats over the map ---------- */
+.tray-overlay { display: none; }
+@media (min-width: 901px) {
+  .center.tray-float { height: calc(100vh - 68px); position: sticky; top: 68px; }
+  .tray-float .map-wrap { flex: 1 1 auto !important; height: auto; min-height: 420px; }
+  .tray-float .legend { top: 12px; bottom: auto; left: 56px; max-width: calc(100% - 340px); }
+  .tray-float .tray-overlay { display: flex; flex-direction: column; gap: 10px; position: absolute; z-index: 600; left: 0; right: 0; bottom: 0; padding: 40px 16px 8px; background: linear-gradient(to top, rgba(20,20,20,.55), rgba(20,20,20,0)); pointer-events: none; }
+  .tray-float .tray-overlay > * { pointer-events: auto; }
+  .tray-float .tray-overlay .carousel-head h2 { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .tray-float .tray-overlay .carousel { scrollbar-color: rgba(255,255,255,.7) transparent; }
+  .tray-float .tray-overlay .add-card { background: rgba(255,255,255,.92); border-color: #bbb; }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import ResortMap, { MapStyle } from '../components/ResortMap'
 import { PinCard } from '../components/Bits'
 import { DropPinModal, LiftTicketsModal } from '../components/Modals'
@@ -17,6 +17,9 @@ const AROUND_TOWN: { label: string; cat: Category }[] = [{ label: 'Lodging', cat
 
 export default function MapPage() {
   const { loggedIn, requireMember } = useSession()
+  // Layout preview: ?tray=float shows the card tray floating over the map (option B)
+  const [params] = useSearchParams()
+  const floatTray = params.get('tray') === 'float'
   const [style, setStyle] = useState<MapStyle>('topo')
   const [cats, setCats] = useState<Set<Category>>(new Set(['Parking', 'Lodges']))
   const [q, setQ] = useState('')
@@ -47,6 +50,28 @@ export default function MapPage() {
   }
 
   const addPin = () => { if (requireMember('drop a pin')) setDropping(true) }
+
+  const tray = (
+    <>
+      <div className="carousel-head">
+        <h2>Most-liked pins at Park City</h2>
+        <div className="row" style={{ gap: 8 }}>
+          <span className="chip">Sort: Most liked ▾</span>
+          <button className="arrow" aria-label="Scroll left" onClick={() => scrollCards(-1)}>‹</button>
+          <button className="arrow" aria-label="Scroll right" onClick={() => scrollCards(1)}>›</button>
+        </div>
+      </div>
+      <div className="carousel" ref={carouselRef}>
+        <div className="add-card">
+          <b>Have you been here?</b>
+          <button className="plus" aria-label="Share your experience" onClick={addPin}>+</button>
+          <span className="small muted">{loggedIn ? 'Share your experience, photos and tips.' : 'Join free to share your experience, photos and tips.'}</span>
+        </div>
+        {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
+      </div>
+    </>
+  )
+
 
   return (
     <div className="map-page">
@@ -86,14 +111,14 @@ export default function MapPage() {
         </div>
       </aside>
 
-      <section className="center">
+      <section className={'center' + (floatTray ? ' tray-float' : '')}>
         <div className="stats-row">
           <div className="card stats">{stats.map(s => <div key={s.label} className="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
           <button className="btn primary add-pin" onClick={addPin}>+ Add pin</button>
         </div>
 
         <div className="map-wrap">
-          <ResortMap style={style} pins={pins} amenities={shownAmenities} selectedId={selectedId} onSelect={setSelectedId} />
+          <ResortMap style={style} pins={pins} amenities={shownAmenities} selectedId={selectedId} onSelect={setSelectedId} center={floatTray ? [40.628, -111.528] : undefined} />
           <div className="style-toggle">
             <button className={'chip' + (style === 'topo' ? ' on' : '')} onClick={() => setStyle('topo')}>Topo</button>
             <button className={'chip' + (style === 'satellite' ? ' on' : '')} onClick={() => setStyle('satellite')}>Satellite</button>
@@ -106,24 +131,10 @@ export default function MapPage() {
             <span><i>◆◆</i> Double black</span>
             <span className="muted">Photo pins = member posts · Colored pins = filters on</span>
           </div>
+          {floatTray && <div className="tray-overlay">{tray}</div>}
         </div>
 
-        <div className="carousel-head">
-          <h2>Most-liked pins at Park City</h2>
-          <div className="row" style={{ gap: 8 }}>
-            <span className="chip">Sort: Most liked ▾</span>
-            <button className="arrow" aria-label="Scroll left" onClick={() => scrollCards(-1)}>‹</button>
-            <button className="arrow" aria-label="Scroll right" onClick={() => scrollCards(1)}>›</button>
-          </div>
-        </div>
-        <div className="carousel" ref={carouselRef}>
-          <div className="add-card">
-            <b>Have you been here?</b>
-            <button className="plus" aria-label="Share your experience" onClick={addPin}>+</button>
-            <span className="small muted">{loggedIn ? 'Share your experience, photos and tips.' : 'Join free to share your experience, photos and tips.'}</span>
-          </div>
-          {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
-        </div>
+        {!floatTray && tray}
       </section>
 
       {shownPin && <PinDetail pin={shownPin} closing={closing} onClose={() => setSelectedId(undefined)} onClosed={() => { setShownPin(undefined); setClosing(false) }} />}
