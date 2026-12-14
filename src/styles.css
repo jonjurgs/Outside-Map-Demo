@@ -305,3 +305,10 @@ textarea.input { min-height: 90px; resize: vertical; }
   .tray-float .tray-overlay .carousel { scrollbar-color: rgba(255,255,255,.7) transparent; }
   .tray-float .tray-overlay .add-card { background: rgba(255,255,255,.92); border-color: #bbb; }
 }
+@media (min-width: 901px) {
+  /* Full-bleed card row so cards run to the map edge instead of leaving a strip of map */
+  .tray-float .tray-overlay { padding-left: 0; padding-right: 0; }
+  .tray-float .tray-overlay .carousel-head { padding: 0 16px; }
+  .tray-float .tray-overlay .carousel { padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }
+  .tray-float .tray-overlay .carousel::after { content: ''; flex: 0 0 1px; }
+}
