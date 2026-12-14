@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ResortMap, { MapStyle } from '../components/ResortMap'
 import { PinCard } from '../components/Bits'
@@ -17,9 +17,9 @@ const AROUND_TOWN: { label: string; cat: Category }[] = [{ label: 'Lodging', cat
 
 export default function MapPage() {
   const { loggedIn, requireMember } = useSession()
-  // Layout preview: ?tray=float shows the card tray floating over the map (option B)
+  // Card tray floats over the map by default; ?tray=fit shows the earlier stacked layout with compact cards
   const [params] = useSearchParams()
-  const floatTray = params.get('tray') === 'float'
+  const floatTray = params.get('tray') !== 'fit'
   const [style, setStyle] = useState<MapStyle>('topo')
   const [cats, setCats] = useState<Set<Category>>(new Set(['Parking', 'Lodges']))
   const [q, setQ] = useState('')
@@ -40,8 +40,7 @@ export default function MapPage() {
   const [shownPin, setShownPin] = useState<Pin | undefined>()
   const [closing, setClosing] = useState(false)
   useEffect(() => { if (selected) { setShownPin(selected); setClosing(false) } else if (shownPin) setClosing(true) }, [selected])
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const scrollCards = (dir: number) => carouselRef.current?.scrollBy({ left: dir * 296, behavior: 'smooth' })
+  const scrollCards = (e: React.MouseEvent, dir: number) => (e.currentTarget.closest('.tray')?.querySelector('.carousel') as HTMLElement | null)?.scrollBy({ left: dir * 296, behavior: 'smooth' })
 
   const toggleCat = (c: Category) => {
     const n = new Set(cats)
@@ -52,16 +51,16 @@ export default function MapPage() {
   const addPin = () => { if (requireMember('drop a pin')) setDropping(true) }
 
   const tray = (
-    <>
+    <div className="tray">
       <div className="carousel-head">
         <h2>Most-liked pins at Park City</h2>
         <div className="row" style={{ gap: 8 }}>
           <span className="chip">Sort: Most liked ▾</span>
-          <button className="arrow" aria-label="Scroll left" onClick={() => scrollCards(-1)}>‹</button>
-          <button className="arrow" aria-label="Scroll right" onClick={() => scrollCards(1)}>›</button>
+          <button className="arrow" aria-label="Scroll left" onClick={e => scrollCards(e, -1)}>‹</button>
+          <button className="arrow" aria-label="Scroll right" onClick={e => scrollCards(e, 1)}>›</button>
         </div>
       </div>
-      <div className="carousel" ref={carouselRef}>
+      <div className="carousel">
         <div className="add-card">
           <b>Have you been here?</b>
           <button className="plus" aria-label="Share your experience" onClick={addPin}>+</button>
@@ -69,7 +68,7 @@ export default function MapPage() {
         </div>
         {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
       </div>
-    </>
+    </div>
   )
 
 
@@ -134,7 +133,7 @@ export default function MapPage() {
           {floatTray && <div className="tray-overlay">{tray}</div>}
         </div>
 
-        {!floatTray && tray}
+        {floatTray ? <div className="tray-below">{tray}</div> : tray}
       </section>
 
       {shownPin && <PinDetail pin={shownPin} closing={closing} onClose={() => setSelectedId(undefined)} onClosed={() => { setShownPin(undefined); setClosing(false) }} />}
