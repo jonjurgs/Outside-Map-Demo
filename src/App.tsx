@@ -17,7 +17,7 @@ function Nav() {
   return (
     <header className="nav">
       <button className="menu-btn" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
-      <Link to="/" className="logo"><img src="/img/outside-logo.svg" alt="Outside" /></Link>
+      <Link to="/" className="logo"><img src="img/outside-logo.svg" alt="Outside" /></Link>
       <nav className={'links' + (open ? ' open' : '')} onClick={() => setOpen(false)}>
         <NavLink to="/" end>Map</NavLink>
         <NavLink to="/profile">Outings</NavLink>

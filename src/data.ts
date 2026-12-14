@@ -14,7 +14,7 @@ export type User = {
   places: string[]
 }
 
-const av = (n: number) => `/img/avatars/a${n}.jpg`
+const av = (n: number) => `img/avatars/a${n}.jpg`
 
 export const users: Record<string, User> = {
   alex: { id: 'alex', name: 'Alex Robinson', handle: 'alexr', avatar: av(4), pass: 'Epic Pass', home: 'Park City', bio: 'Skier, occasional snowboarder, summer mountain biker. Always chasing first chair.', following: 128, followers: 342, days: 41, places: ['Park City', 'Deer Valley', 'Alta', 'Snowbird', 'Jackson Hole'] },
@@ -42,14 +42,14 @@ export type Pin = {
 }
 
 export const pins: Pin[] = [
-  { id: 'p1', user: 'alex', title: 'Powder stash off Jupiter lift', tip: 'Go left at the top of Jupiter before 10am. The trees hold snow for days after a storm. Grab lunch at Mid-Mountain Lodge after.', photos: ['/img/ski-powder-aspens.jpg', '/img/ski-trees-storm.jpg'], likes: 312, when: 'Today', lat: 40.6265, lng: -111.5465, gear: [{ item: 'Skis: Rossignol Sender 104 Ti', kind: 'skis' }, { item: 'Goggles: Smith 4D MAG', kind: 'goggles' }, { item: 'Jacket: Patagonia Powder Town', kind: 'jacket' }], outing: 'o1', sport: 'ski' },
-  { id: 'p2', user: 'jess', title: 'Best burger: Mid-Mountain Lodge', tip: 'Get there before 11:30 to beat the lunch rush. The deck has the best view on the mountain.', photos: ['/img/ski-corduroy-sunrise.jpg'], likes: 248, when: 'Today', lat: 40.6418, lng: -111.5298, gear: [{ item: 'Skis: Blizzard Black Pearl 88', kind: 'skis' }], outing: 'j1', sport: 'ski' },
-  { id: 'p3', user: 'sam', title: 'Free parking before 8am', tip: 'The Mountain Village lots fill by 8:15 on weekends. Canyons side has more room until 9.', photos: ['/img/board-carve.jpg', '/img/ski-base-village.jpg'], likes: 131, when: 'Yesterday', lat: 40.6533, lng: -111.5046, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
-  { id: 'p4', user: 'maya', title: 'Quiet groomers on King Con', tip: 'King Con stays empty after 2pm. Perfect for warming up the kids.', photos: ['/img/ski-family.jpg'], likes: 96, when: '2 days ago', lat: 40.6395, lng: -111.5155, gear: [{ item: 'Skis: Atomic Bent 90', kind: 'skis' }], outing: 'm1', sport: 'ski' },
-  { id: 'p5', user: 'lee', title: 'Sunrise from the top of Ninety-Nine 90', tip: 'First chair on a clear morning is worth the alarm. Bring a hand warmer for your phone.', photos: ['/img/ski-ridge-sunrise.jpg', '/img/ski-powder-bowl.jpg'], likes: 88, when: '3 days ago', lat: 40.6640, lng: -111.5800, gear: [{ item: 'Skis: Volkl Mantra 102', kind: 'skis' }], outing: 'l1', sport: 'ski' },
-  { id: 'p6', user: 'dan', title: 'Chairlift selfie spot', tip: 'Payday lift has the best view of town on the way up.', photos: ['/img/ski-chairlift.jpg'], likes: 54, when: 'Last week', lat: 40.6485, lng: -111.5140, gear: [], outing: 'd1', sport: 'ski' },
-  { id: 'p7', user: 'sam', title: 'Side hits in the terrain park', tip: 'Pick n Shovel park has fun side hits after a fresh groom.', photos: ['/img/board-air.jpg', '/img/board-strap-in.jpg'], likes: 47, when: 'Last week', lat: 40.6455, lng: -111.5225, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
-  { id: 'p8', user: 'nia', title: 'First green run!', tip: 'Home Run is long and gentle. Great for a first day.', photos: ['/img/ski-friends-summit.jpg'], likes: 39, when: 'Last week', lat: 40.6500, lng: -111.5205, gear: [], outing: 'n1', sport: 'ski' },
+  { id: 'p1', user: 'alex', title: 'Powder stash off Jupiter lift', tip: 'Go left at the top of Jupiter before 10am. The trees hold snow for days after a storm. Grab lunch at Mid-Mountain Lodge after.', photos: ['img/ski-powder-aspens.jpg', 'img/ski-trees-storm.jpg'], likes: 312, when: 'Today', lat: 40.6265, lng: -111.5465, gear: [{ item: 'Skis: Rossignol Sender 104 Ti', kind: 'skis' }, { item: 'Goggles: Smith 4D MAG', kind: 'goggles' }, { item: 'Jacket: Patagonia Powder Town', kind: 'jacket' }], outing: 'o1', sport: 'ski' },
+  { id: 'p2', user: 'jess', title: 'Best burger: Mid-Mountain Lodge', tip: 'Get there before 11:30 to beat the lunch rush. The deck has the best view on the mountain.', photos: ['img/ski-corduroy-sunrise.jpg'], likes: 248, when: 'Today', lat: 40.6418, lng: -111.5298, gear: [{ item: 'Skis: Blizzard Black Pearl 88', kind: 'skis' }], outing: 'j1', sport: 'ski' },
+  { id: 'p3', user: 'sam', title: 'Free parking before 8am', tip: 'The Mountain Village lots fill by 8:15 on weekends. Canyons side has more room until 9.', photos: ['img/board-carve.jpg', 'img/ski-base-village.jpg'], likes: 131, when: 'Yesterday', lat: 40.6533, lng: -111.5046, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
+  { id: 'p4', user: 'maya', title: 'Quiet groomers on King Con', tip: 'King Con stays empty after 2pm. Perfect for warming up the kids.', photos: ['img/ski-family.jpg'], likes: 96, when: '2 days ago', lat: 40.6395, lng: -111.5155, gear: [{ item: 'Skis: Atomic Bent 90', kind: 'skis' }], outing: 'm1', sport: 'ski' },
+  { id: 'p5', user: 'lee', title: 'Sunrise from the top of Ninety-Nine 90', tip: 'First chair on a clear morning is worth the alarm. Bring a hand warmer for your phone.', photos: ['img/ski-ridge-sunrise.jpg', 'img/ski-powder-bowl.jpg'], likes: 88, when: '3 days ago', lat: 40.6640, lng: -111.5800, gear: [{ item: 'Skis: Volkl Mantra 102', kind: 'skis' }], outing: 'l1', sport: 'ski' },
+  { id: 'p6', user: 'dan', title: 'Chairlift selfie spot', tip: 'Payday lift has the best view of town on the way up.', photos: ['img/ski-chairlift.jpg'], likes: 54, when: 'Last week', lat: 40.6485, lng: -111.5140, gear: [], outing: 'd1', sport: 'ski' },
+  { id: 'p7', user: 'sam', title: 'Side hits in the terrain park', tip: 'Pick n Shovel park has fun side hits after a fresh groom.', photos: ['img/board-air.jpg', 'img/board-strap-in.jpg'], likes: 47, when: 'Last week', lat: 40.6455, lng: -111.5225, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
+  { id: 'p8', user: 'nia', title: 'First green run!', tip: 'Home Run is long and gentle. Great for a first day.', photos: ['img/ski-friends-summit.jpg'], likes: 39, when: 'Last week', lat: 40.6500, lng: -111.5205, gear: [], outing: 'n1', sport: 'ski' },
 ]
 
 export type Category = 'Parking' | 'Lodges' | 'Bathrooms' | 'Pro shops' | 'Restaurants' | 'Lift tickets' | 'Rentals' | 'Ski school' | 'First aid' | 'Lodging' | 'Town restaurants' | 'Activities'
@@ -99,59 +99,59 @@ export const amenities: Amenity[] = [
 export type Stay = { id: string; kind: 'Resort' | 'Hotel' | 'Rental' | 'Restaurant'; name: string; meta: string; verdict: string; good: boolean; note: string; img: string; outing: string }
 
 export const jessStays: Stay[] = [
-  { id: 's1', kind: 'Resort', name: 'Slopeside resort', meta: 'Park City · 3 nights · Jan 2027 · $$$$', verdict: 'Would stay again', good: true, note: 'Ski-in/ski-out, hot tub at the base.', img: '/img/lodging-resort.jpg', outing: 'j1' },
-  { id: 's2', kind: 'Hotel', name: 'Main Street hotel', meta: 'Park City · 2 nights · Feb 2026 · $$$', verdict: 'Would stay again', good: true, note: 'Walk to dinner, free shuttle to the lifts.', img: '/img/lodging-hotel.jpg', outing: 'j1' },
-  { id: 's3', kind: 'Rental', name: 'Family condo rental', meta: 'Canyons Village · 4 nights · Mar 2026 · $$$', verdict: 'Would stay again', good: true, note: 'Sleeps 8, full kitchen, gondola 5 min.', img: '/img/lodging-condo.jpg', outing: 'j1' },
-  { id: 's4', kind: 'Hotel', name: 'Budget inn', meta: 'Kimball Jct · 1 night · Dec 2025 · $$', verdict: 'Skip it', good: false, note: 'Cheap, but a 20 min drive to the lifts.', img: '/img/lodging-hotel.jpg', outing: 'j1' },
-  { id: 's5', kind: 'Restaurant', name: 'Mid-Mountain Lodge', meta: 'On mountain · Lunch · $$', verdict: 'Would go back', good: true, note: 'Order: the chili bread bowl.', img: '/img/food-chili.jpg', outing: 'j1' },
-  { id: 's6', kind: 'Restaurant', name: 'Après deck', meta: 'Base village · Après · $$', verdict: 'Would go back', good: true, note: 'Order: fondue + local IPA. Gets busy at 3.', img: '/img/food-fondue.jpg', outing: 'j1' },
-  { id: 's7', kind: 'Restaurant', name: 'Main Street bistro', meta: 'Old Town · Dinner · $$$', verdict: 'Would go back', good: true, note: 'Book 2 days ahead on weekends.', img: '/img/food-fondue.jpg', outing: 'j1' },
-  { id: 's8', kind: 'Restaurant', name: 'Breakfast café', meta: 'Old Town · Breakfast · $', verdict: 'Would go back', good: true, note: 'Order: breakfast burrito and a latte.', img: '/img/food-chili.jpg', outing: 'j1' },
+  { id: 's1', kind: 'Resort', name: 'Slopeside resort', meta: 'Park City · 3 nights · Jan 2027 · $$$$', verdict: 'Would stay again', good: true, note: 'Ski-in/ski-out, hot tub at the base.', img: 'img/lodging-resort.jpg', outing: 'j1' },
+  { id: 's2', kind: 'Hotel', name: 'Main Street hotel', meta: 'Park City · 2 nights · Feb 2026 · $$$', verdict: 'Would stay again', good: true, note: 'Walk to dinner, free shuttle to the lifts.', img: 'img/lodging-hotel.jpg', outing: 'j1' },
+  { id: 's3', kind: 'Rental', name: 'Family condo rental', meta: 'Canyons Village · 4 nights · Mar 2026 · $$$', verdict: 'Would stay again', good: true, note: 'Sleeps 8, full kitchen, gondola 5 min.', img: 'img/lodging-condo.jpg', outing: 'j1' },
+  { id: 's4', kind: 'Hotel', name: 'Budget inn', meta: 'Kimball Jct · 1 night · Dec 2025 · $$', verdict: 'Skip it', good: false, note: 'Cheap, but a 20 min drive to the lifts.', img: 'img/lodging-hotel.jpg', outing: 'j1' },
+  { id: 's5', kind: 'Restaurant', name: 'Mid-Mountain Lodge', meta: 'On mountain · Lunch · $$', verdict: 'Would go back', good: true, note: 'Order: the chili bread bowl.', img: 'img/food-chili.jpg', outing: 'j1' },
+  { id: 's6', kind: 'Restaurant', name: 'Après deck', meta: 'Base village · Après · $$', verdict: 'Would go back', good: true, note: 'Order: fondue + local IPA. Gets busy at 3.', img: 'img/food-fondue.jpg', outing: 'j1' },
+  { id: 's7', kind: 'Restaurant', name: 'Main Street bistro', meta: 'Old Town · Dinner · $$$', verdict: 'Would go back', good: true, note: 'Book 2 days ahead on weekends.', img: 'img/food-fondue.jpg', outing: 'j1' },
+  { id: 's8', kind: 'Restaurant', name: 'Breakfast café', meta: 'Old Town · Breakfast · $', verdict: 'Would go back', good: true, note: 'Order: breakfast burrito and a latte.', img: 'img/food-chili.jpg', outing: 'j1' },
 ]
 
 export const alexStays: Stay[] = [
-  { id: 'as1', kind: 'Resort', name: 'Slopeside lodge', meta: 'Park City · 2 nights · Jan 2027 · $$$$', verdict: 'Would stay again', good: true, note: 'Boot room and a pool after skiing.', img: '/img/lodging-resort.jpg', outing: 'o1' },
-  { id: 'as2', kind: 'Rental', name: 'Mountain hostel', meta: 'Alta · 3 nights · Dec 2026 · $$', verdict: 'Would stay again', good: true, note: 'Bunk rooms, family dinners, first tram.', img: '/img/lodging-condo.jpg', outing: 'o3' },
-  { id: 'as3', kind: 'Restaurant', name: 'Mid-Mountain Lodge', meta: 'On mountain · Lunch · $$', verdict: 'Would go back', good: true, note: 'Order: the burger.', img: '/img/food-chili.jpg', outing: 'o1' },
-  { id: 'as4', kind: 'Hotel', name: 'Town motel', meta: 'Jackson · 1 night · Mar 2026 · $', verdict: 'Skip it', good: false, note: 'Thin walls, early checkout.', img: '/img/lodging-hotel.jpg', outing: 'o4' },
+  { id: 'as1', kind: 'Resort', name: 'Slopeside lodge', meta: 'Park City · 2 nights · Jan 2027 · $$$$', verdict: 'Would stay again', good: true, note: 'Boot room and a pool after skiing.', img: 'img/lodging-resort.jpg', outing: 'o1' },
+  { id: 'as2', kind: 'Rental', name: 'Mountain hostel', meta: 'Alta · 3 nights · Dec 2026 · $$', verdict: 'Would stay again', good: true, note: 'Bunk rooms, family dinners, first tram.', img: 'img/lodging-condo.jpg', outing: 'o3' },
+  { id: 'as3', kind: 'Restaurant', name: 'Mid-Mountain Lodge', meta: 'On mountain · Lunch · $$', verdict: 'Would go back', good: true, note: 'Order: the burger.', img: 'img/food-chili.jpg', outing: 'o1' },
+  { id: 'as4', kind: 'Hotel', name: 'Town motel', meta: 'Jackson · 1 night · Mar 2026 · $', verdict: 'Skip it', good: false, note: 'Thin walls, early checkout.', img: 'img/lodging-hotel.jpg', outing: 'o4' },
 ]
 
 export type GearItem = { cat: string; name: string; rating: number; img: string }
 
 export const lockers: Record<string, GearItem[]> = {
   Skiing: [
-    { cat: 'Skis', name: 'Rossignol Sender 104 Ti', rating: 4, img: '/img/gear-skis.jpg' },
-    { cat: 'Boots', name: 'Tecnica Cochise 120', rating: 5, img: '/img/gear-boots.jpg' },
-    { cat: 'Bindings', name: 'Marker Griffon 13', rating: 3, img: '/img/gear-bindings.jpg' },
-    { cat: 'Goggles', name: 'Smith 4D MAG', rating: 4, img: '/img/gear-goggles.jpg' },
-    { cat: 'Helmet', name: 'Smith Mission MIPS', rating: 5, img: '/img/gear-helmet.jpg' },
-    { cat: 'Jacket', name: 'Patagonia Powder Town', rating: 4, img: '/img/gear-jacket.jpg' },
+    { cat: 'Skis', name: 'Rossignol Sender 104 Ti', rating: 4, img: 'img/gear-skis.jpg' },
+    { cat: 'Boots', name: 'Tecnica Cochise 120', rating: 5, img: 'img/gear-boots.jpg' },
+    { cat: 'Bindings', name: 'Marker Griffon 13', rating: 3, img: 'img/gear-bindings.jpg' },
+    { cat: 'Goggles', name: 'Smith 4D MAG', rating: 4, img: 'img/gear-goggles.jpg' },
+    { cat: 'Helmet', name: 'Smith Mission MIPS', rating: 5, img: 'img/gear-helmet.jpg' },
+    { cat: 'Jacket', name: 'Patagonia Powder Town', rating: 4, img: 'img/gear-jacket.jpg' },
   ],
   Snowboarding: [
-    { cat: 'Snowboard', name: 'Burton Custom 158', rating: 5, img: '/img/gear-snowboard.jpg' },
-    { cat: 'Goggles', name: 'Smith 4D MAG', rating: 4, img: '/img/gear-goggles.jpg' },
-    { cat: 'Helmet', name: 'Smith Mission MIPS', rating: 5, img: '/img/gear-helmet.jpg' },
+    { cat: 'Snowboard', name: 'Burton Custom 158', rating: 5, img: 'img/gear-snowboard.jpg' },
+    { cat: 'Goggles', name: 'Smith 4D MAG', rating: 4, img: 'img/gear-goggles.jpg' },
+    { cat: 'Helmet', name: 'Smith Mission MIPS', rating: 5, img: 'img/gear-helmet.jpg' },
   ],
   'Mountain Biking': [
-    { cat: 'Helmet', name: 'Smith Mainline', rating: 4, img: '/img/gear-helmet.jpg' },
-    { cat: 'Jacket', name: 'Patagonia Dirt Roamer', rating: 3, img: '/img/gear-jacket.jpg' },
+    { cat: 'Helmet', name: 'Smith Mainline', rating: 4, img: 'img/gear-helmet.jpg' },
+    { cat: 'Jacket', name: 'Patagonia Dirt Roamer', rating: 3, img: 'img/gear-jacket.jpg' },
   ],
 }
 
 export type Outing = { id: string; user: string; title: string; place: string; dates: string; cover: string; photos: string[]; pass: string; tips: number; upcoming?: boolean; friends?: number }
 
 export const outings: Outing[] = [
-  { id: 'o1', user: 'alex', title: 'Park City long weekend', place: 'Park City, Utah', dates: 'Fri Jan 9 – Sun Jan 11, 2027', cover: '/img/ski-powder-aspens.jpg', photos: ['/img/ski-powder-aspens.jpg', '/img/ski-trees-storm.jpg', '/img/ski-chairlift.jpg', '/img/ski-corduroy-sunrise.jpg', '/img/ski-friends-summit.jpg', '/img/ski-base-village.jpg'], pass: 'Epic Pass', tips: 3, upcoming: true, friends: 3 },
-  { id: 'o2', user: 'alex', title: 'Bluebird day at Park City', place: 'Park City Mountain', dates: 'Jan 2', cover: '/img/ski-corduroy-sunrise.jpg', photos: ['/img/ski-corduroy-sunrise.jpg', '/img/ski-ridge-sunrise.jpg'], pass: 'Epic Pass', tips: 3 },
-  { id: 'o3', user: 'alex', title: 'Storm skiing at Alta', place: 'Alta', dates: 'Dec 21', cover: '/img/ski-trees-storm.jpg', photos: ['/img/ski-trees-storm.jpg', '/img/ski-powder-bowl.jpg'], pass: 'Ikon Pass', tips: 3 },
-  { id: 'o4', user: 'alex', title: 'Opening day laps', place: 'Park City Mountain', dates: 'Nov 22', cover: '/img/ski-chairlift.jpg', photos: ['/img/ski-chairlift.jpg'], pass: 'Epic Pass', tips: 3 },
-  { id: 'o5', user: 'alex', title: 'Snowboard day with Sam', place: 'Park City Mountain', dates: 'Nov 30', cover: '/img/board-carve.jpg', photos: ['/img/board-carve.jpg', '/img/board-air.jpg'], pass: 'Epic Pass', tips: 2 },
-  { id: 'j1', user: 'jess', title: 'Family week in Park City', place: 'Park City, Utah', dates: 'Jan 3 – Jan 6, 2027', cover: '/img/ski-family.jpg', photos: ['/img/ski-family.jpg', '/img/ski-corduroy-sunrise.jpg', '/img/food-fondue.jpg'], pass: 'Epic Pass', tips: 6 },
-  { id: 's1', user: 'sam', title: 'Park laps', place: 'Park City Mountain', dates: 'Dec 12', cover: '/img/board-air.jpg', photos: ['/img/board-air.jpg', '/img/board-carve.jpg'], pass: 'Epic Pass', tips: 2 },
-  { id: 'm1', user: 'maya', title: 'Groomer day', place: 'Park City Mountain', dates: 'Dec 11', cover: '/img/ski-family.jpg', photos: ['/img/ski-family.jpg'], pass: 'Ikon Pass', tips: 1 },
-  { id: 'l1', user: 'lee', title: 'Dawn patrol', place: 'Park City Mountain', dates: 'Dec 10', cover: '/img/ski-ridge-sunrise.jpg', photos: ['/img/ski-ridge-sunrise.jpg', '/img/ski-powder-bowl.jpg'], pass: 'Epic Pass', tips: 2 },
-  { id: 'd1', user: 'dan', title: 'Crew trip', place: 'Park City Mountain', dates: 'Dec 5', cover: '/img/ski-chairlift.jpg', photos: ['/img/ski-chairlift.jpg'], pass: 'Day ticket', tips: 1 },
-  { id: 'n1', user: 'nia', title: 'First day on skis', place: 'Park City Mountain', dates: 'Dec 4', cover: '/img/ski-friends-summit.jpg', photos: ['/img/ski-friends-summit.jpg'], pass: 'Day ticket', tips: 1 },
+  { id: 'o1', user: 'alex', title: 'Park City long weekend', place: 'Park City, Utah', dates: 'Fri Jan 9 – Sun Jan 11, 2027', cover: 'img/ski-powder-aspens.jpg', photos: ['img/ski-powder-aspens.jpg', 'img/ski-trees-storm.jpg', 'img/ski-chairlift.jpg', 'img/ski-corduroy-sunrise.jpg', 'img/ski-friends-summit.jpg', 'img/ski-base-village.jpg'], pass: 'Epic Pass', tips: 3, upcoming: true, friends: 3 },
+  { id: 'o2', user: 'alex', title: 'Bluebird day at Park City', place: 'Park City Mountain', dates: 'Jan 2', cover: 'img/ski-corduroy-sunrise.jpg', photos: ['img/ski-corduroy-sunrise.jpg', 'img/ski-ridge-sunrise.jpg'], pass: 'Epic Pass', tips: 3 },
+  { id: 'o3', user: 'alex', title: 'Storm skiing at Alta', place: 'Alta', dates: 'Dec 21', cover: 'img/ski-trees-storm.jpg', photos: ['img/ski-trees-storm.jpg', 'img/ski-powder-bowl.jpg'], pass: 'Ikon Pass', tips: 3 },
+  { id: 'o4', user: 'alex', title: 'Opening day laps', place: 'Park City Mountain', dates: 'Nov 22', cover: 'img/ski-chairlift.jpg', photos: ['img/ski-chairlift.jpg'], pass: 'Epic Pass', tips: 3 },
+  { id: 'o5', user: 'alex', title: 'Snowboard day with Sam', place: 'Park City Mountain', dates: 'Nov 30', cover: 'img/board-carve.jpg', photos: ['img/board-carve.jpg', 'img/board-air.jpg'], pass: 'Epic Pass', tips: 2 },
+  { id: 'j1', user: 'jess', title: 'Family week in Park City', place: 'Park City, Utah', dates: 'Jan 3 – Jan 6, 2027', cover: 'img/ski-family.jpg', photos: ['img/ski-family.jpg', 'img/ski-corduroy-sunrise.jpg', 'img/food-fondue.jpg'], pass: 'Epic Pass', tips: 6 },
+  { id: 's1', user: 'sam', title: 'Park laps', place: 'Park City Mountain', dates: 'Dec 12', cover: 'img/board-air.jpg', photos: ['img/board-air.jpg', 'img/board-carve.jpg'], pass: 'Epic Pass', tips: 2 },
+  { id: 'm1', user: 'maya', title: 'Groomer day', place: 'Park City Mountain', dates: 'Dec 11', cover: 'img/ski-family.jpg', photos: ['img/ski-family.jpg'], pass: 'Ikon Pass', tips: 1 },
+  { id: 'l1', user: 'lee', title: 'Dawn patrol', place: 'Park City Mountain', dates: 'Dec 10', cover: 'img/ski-ridge-sunrise.jpg', photos: ['img/ski-ridge-sunrise.jpg', 'img/ski-powder-bowl.jpg'], pass: 'Epic Pass', tips: 2 },
+  { id: 'd1', user: 'dan', title: 'Crew trip', place: 'Park City Mountain', dates: 'Dec 5', cover: 'img/ski-chairlift.jpg', photos: ['img/ski-chairlift.jpg'], pass: 'Day ticket', tips: 1 },
+  { id: 'n1', user: 'nia', title: 'First day on skis', place: 'Park City Mountain', dates: 'Dec 4', cover: 'img/ski-friends-summit.jpg', photos: ['img/ski-friends-summit.jpg'], pass: 'Day ticket', tips: 1 },
 ]
 
 export const stats = [
@@ -164,10 +164,10 @@ export const stats = [
 ]
 
 export const feed = [
-  { who: 'Park City Mountain', kind: 'Place you follow', avatar: '/img/ski-base-village.jpg', text: '8 in of new snow overnight. 12 new pins today.' },
-  { who: 'Jess Morgan', kind: 'Person you follow', avatar: av(6), text: 'Added 3 places to Stays & Eats from Park City.', img: '/img/food-fondue.jpg' },
-  { who: 'Deer Valley', kind: 'Place you follow', avatar: '/img/ski-corduroy-sunrise.jpg', text: 'Lift tickets drop to $189 on Jan 14.' },
-  { who: 'Sam Diaz', kind: 'Person you follow', avatar: av(1), text: 'Added Burton Custom to their Snowboarding locker.', img: '/img/board-carve.jpg' },
+  { who: 'Park City Mountain', kind: 'Place you follow', avatar: 'img/ski-base-village.jpg', text: '8 in of new snow overnight. 12 new pins today.' },
+  { who: 'Jess Morgan', kind: 'Person you follow', avatar: av(6), text: 'Added 3 places to Stays & Eats from Park City.', img: 'img/food-fondue.jpg' },
+  { who: 'Deer Valley', kind: 'Place you follow', avatar: 'img/ski-corduroy-sunrise.jpg', text: 'Lift tickets drop to $189 on Jan 14.' },
+  { who: 'Sam Diaz', kind: 'Person you follow', avatar: av(1), text: 'Added Burton Custom to their Snowboarding locker.', img: 'img/board-carve.jpg' },
 ]
 
 export const messages = [
@@ -187,7 +187,7 @@ export const article = {
   title: 'Everything I Wish I Knew Before Skiing Park City For The First Time',
   subhead: "How to tackle the U.S's largest ski resort while snagging the best latte in town.",
   source: 'SKI Magazine',
-  img: '/img/article-park-city.jpg',
+  img: 'img/article-park-city.jpg',
   url: 'https://www.skimag.com/ski-resort-life/first-time-park-city/',
 }
 

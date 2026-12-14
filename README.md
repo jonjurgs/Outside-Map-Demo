@@ -7,6 +7,12 @@ Clickable responsive web demo of the Outside Community map, built from the theme
 ```bash
 npm install
 npm run dev      # http://localhost:5173
+```
+
+Live demo: https://jonjurgs.github.io/Outside-Map-Demo/ (deployed by GitHub Actions on every push to main).
+
+```bash
+# (local build)
 npm run build    # type-check and production build into dist/
 ```
 

@@ -161,10 +161,10 @@ function FollowingTab() {
   const [list, setList] = useState<'people' | 'places'>('people')
   const people = ['jess', 'sam', 'maya', 'lee', 'nia'].map(id => users[id])
   const places = [
-    { name: 'Park City Mountain', meta: 'Utah · 12 new pins today', img: '/img/ski-base-village.jpg' },
-    { name: 'Deer Valley', meta: 'Utah · tickets drop Jan 14', img: '/img/ski-corduroy-sunrise.jpg' },
-    { name: 'Alta', meta: 'Utah · 14 in new snow', img: '/img/ski-trees-storm.jpg' },
-    { name: 'Jackson Hole', meta: 'Wyoming', img: '/img/ski-powder-bowl.jpg' },
+    { name: 'Park City Mountain', meta: 'Utah · 12 new pins today', img: 'img/ski-base-village.jpg' },
+    { name: 'Deer Valley', meta: 'Utah · tickets drop Jan 14', img: 'img/ski-corduroy-sunrise.jpg' },
+    { name: 'Alta', meta: 'Utah · 14 in new snow', img: 'img/ski-trees-storm.jpg' },
+    { name: 'Jackson Hole', meta: 'Wyoming', img: 'img/ski-powder-bowl.jpg' },
   ]
   return (
     <>

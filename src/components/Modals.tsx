@@ -15,7 +15,7 @@ export function Modal({ children, onClose, wide }: { children: ReactNode; onClos
 export function JoinModal({ why, onClose, onJoin }: { why: string; onClose: () => void; onJoin: () => void }) {
   return (
     <Modal onClose={onClose}>
-      <img className="join-hero" src="/img/ski-friends-summit.jpg" alt="" />
+      <img className="join-hero" src="img/ski-friends-summit.jpg" alt="" />
       <h2>Join Outside to {why}</h2>
       <p className="muted small">It's free. Members drop pins, save tips to their trips and follow people and places.</p>
       <div className="perk"><b>1</b>Share photos and tips from your day</div>
@@ -94,7 +94,7 @@ export function DropPinModal({ onClose, onPost }: { onClose: () => void; onPost:
       <h2>Drop a pin</h2>
       <p className="small muted">Your pin goes where the map is centered. Drag the map to move it. Pins stay up for the season.</p>
       <div className="row" style={{ gap: 8 }}>
-        <img className="img" src="/img/ski-powder-bowl.jpg" alt="" style={{ height: 90, width: 120 }} />
+        <img className="img" src="img/ski-powder-bowl.jpg" alt="" style={{ height: 90, width: 120 }} />
         <button className="add-gear" style={{ minHeight: 90, width: 120, fontSize: 13 }}>+ Photos / video</button>
       </div>
       <input className="input" placeholder="Title, e.g. Powder stash off Jupiter" value={title} onChange={e => setTitle(e.target.value)} />

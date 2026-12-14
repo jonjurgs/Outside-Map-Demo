@@ -116,7 +116,7 @@ export default function MapPage() {
 
       {tickets && <LiftTicketsModal onClose={() => setTickets(false)} />}
       {dropping && <DropPinModal onClose={() => setDropping(false)} onPost={(title, tip) => {
-        const p: Pin = { id: 'mine' + Date.now(), user: 'alex', title, tip: tip || 'New pin from Alex.', photos: ['/img/ski-powder-bowl.jpg'], likes: 0, when: 'Just now', lat: 40.6440 + Math.random() * 0.02, lng: -111.5350 + Math.random() * 0.03, gear: [], outing: 'o1', sport: 'ski' }
+        const p: Pin = { id: 'mine' + Date.now(), user: 'alex', title, tip: tip || 'New pin from Alex.', photos: ['img/ski-powder-bowl.jpg'], likes: 0, when: 'Just now', lat: 40.6440 + Math.random() * 0.02, lng: -111.5350 + Math.random() * 0.03, gear: [], outing: 'o1', sport: 'ski' }
         setMyPins([p, ...myPins]); setDropping(false); setSelectedId(p.id); setToast('Your pin is live for the season.'); setTimeout(() => setToast(''), 3000)
       }} />}
       {toast && <div style={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', background: '#000', color: '#fff', padding: '12px 20px', borderRadius: 999, zIndex: 3000, fontWeight: 600 }}>{toast}</div>}
