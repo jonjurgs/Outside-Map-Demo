@@ -62,7 +62,7 @@ export default function MapPage() {
         <div className="filter-group">
           <div className="eyebrow">Passes accepted</div>
           <ul className="pass-list">
-            {PASSES.map(p => <li key={p.name}><span className="check">✓</span><div><b>{p.name}</b><span>{p.note}</span></div></li>)}
+            {PASSES.map(p => <li key={p.name} title={p.note}><span className="check">✓</span><b>{p.name}</b></li>)}
           </ul>
           <button className="btn secondary block" onClick={() => setTickets(true)}>📅 Lift tickets by date</button>
         </div>
@@ -117,12 +117,12 @@ export default function MapPage() {
           </div>
         </div>
         <div className="carousel" ref={carouselRef}>
-          {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
           <div className="add-card">
-            <b>{loggedIn ? 'Show your day!' : 'Skied Park City?'}</b>
-            <button className="plus" onClick={addPin}>+</button>
-            <span className="small muted">{loggedIn ? 'Add photos and tips' : 'Join to share photos and tips'}</span>
+            <b>Have you been here?</b>
+            <button className="plus" aria-label="Share your experience" onClick={addPin}>+</button>
+            <span className="small muted">{loggedIn ? 'Share your experience, photos and tips.' : 'Join free to share your experience, photos and tips.'}</span>
           </div>
+          {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
         </div>
       </section>
 
