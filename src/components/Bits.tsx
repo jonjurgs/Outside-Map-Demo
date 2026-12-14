@@ -1,0 +1,66 @@
+import { Link } from 'react-router-dom'
+import { Pin, users, Stay, GearItem } from '../data'
+import { useSession } from '../App'
+
+export function Stars({ value }: { value: number }) {
+  return (
+    <span className="stars" aria-label={`${value} out of 5`}>
+      {[1, 2, 3, 4, 5].map(i => <span key={i} className={i <= value ? '' : 'off'}>★</span>)}
+    </span>
+  )
+}
+
+export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: boolean; onSelect?: () => void }) {
+  const u = users[pin.user]
+  const { requireMember } = useSession()
+  const one = pin.photos.length === 1
+  return (
+    <article className={'card pin-card' + (selected ? ' selected' : '')} onClick={onSelect}>
+      <div className="row">
+        <img className="avatar" src={u.avatar} alt="" />
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 15 }}>{u.name}</div>
+          <div className="xs muted">{u.pass} · {pin.when}</div>
+        </div>
+      </div>
+      <h3>{pin.title}</h3>
+      <div className={'media' + (one ? ' one' : '')}>
+        {pin.photos.slice(0, 2).map(p => <img key={p} className="img" src={p} alt="" />)}
+      </div>
+      <p className="small muted" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{pin.tip}</p>
+      <div className="actions" onClick={e => e.stopPropagation()}>
+        <button onClick={() => requireMember('like this pin')}>♡ {pin.likes}</button>
+        <button onClick={() => requireMember('save tips to your trip')}>+ Use this</button>
+        <button onClick={() => requireMember('share pins')}>↗ Share</button>
+      </div>
+    </article>
+  )
+}
+
+const kindColor: Record<string, string> = { Resort: '#7B4CE0', Hotel: '#7B4CE0', Rental: '#7B4CE0', Restaurant: '#F2762E' }
+
+export function StayCard({ s }: { s: Stay }) {
+  return (
+    <article className="card stay-card">
+      <img className="img" src={s.img} alt="" />
+      <div className="type-tag"><i style={{ background: kindColor[s.kind] }} />{s.kind.toUpperCase()}</div>
+      <h3>{s.name}</h3>
+      <div className="xs muted">{s.meta}</div>
+      <div className="xs" style={{ fontWeight: 600 }}>{s.good ? '👍' : '👎'} {s.verdict}</div>
+      <div className="xs">{s.note}</div>
+      <Link to={`/outing/${s.outing}`} className="btn tertiary small block" style={{ marginTop: 6 }}>Open outing →</Link>
+    </article>
+  )
+}
+
+export function GearCard({ g }: { g: GearItem }) {
+  return (
+    <article className="card gear-card">
+      <img className="img" src={g.img} alt="" />
+      <div className="eyebrow">{g.cat}</div>
+      <h3>{g.name}</h3>
+      <div className="row" style={{ gap: 6 }}><Stars value={g.rating} /><span className="xs" style={{ fontWeight: 600 }}>{g.rating.toFixed(1)} / 5</span></div>
+      <a className="shop" href="#" onClick={e => e.preventDefault()}>Shop this item →</a>
+    </article>
+  )
+}
