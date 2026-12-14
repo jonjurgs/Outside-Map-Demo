@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ResortMap, { MapStyle } from '../components/ResortMap'
 import { PinCard } from '../components/Bits'
@@ -6,14 +6,18 @@ import { DropPinModal, LiftTicketsModal } from '../components/Modals'
 import { Category, Pin, amenities, article, pins as allPins, stats, users } from '../data'
 import { useSession } from '../App'
 
-const PASSES = ['Epic', 'Ikon', 'Mountain Collective', 'Indy', 'Day ticket']
+const PASSES = [
+  { name: 'Epic Pass', note: 'Unlimited, no blackout dates' },
+  { name: 'Epic Local Pass', note: 'Unlimited, holiday blackouts' },
+  { name: 'Epic Day Pass', note: 'Pick 1 to 7 days' },
+  { name: 'Lift tickets', note: 'Daily tickets, cheaper online' },
+]
 const ON_MOUNTAIN: Category[] = ['Parking', 'Lodges', 'Bathrooms', 'Pro shops', 'Restaurants', 'Lift tickets', 'Rentals', 'Ski school', 'First aid']
 const AROUND_TOWN: { label: string; cat: Category }[] = [{ label: 'Lodging', cat: 'Lodging' }, { label: 'Restaurants', cat: 'Town restaurants' }, { label: 'Activities', cat: 'Activities' }]
 
 export default function MapPage() {
   const { loggedIn, requireMember } = useSession()
   const [style, setStyle] = useState<MapStyle>('topo')
-  const [pass, setPass] = useState('Epic')
   const [cats, setCats] = useState<Set<Category>>(new Set(['Parking', 'Lodges']))
   const [q, setQ] = useState('')
   const [selectedId, setSelectedId] = useState<string | undefined>()
@@ -29,6 +33,12 @@ export default function MapPage() {
   }, [q, myPins])
   const shownAmenities = amenities.filter(a => cats.has(a.cat))
   const selected = pins.find(p => p.id === selectedId)
+  // Keep the last pin rendered while the panel slides out
+  const [shownPin, setShownPin] = useState<Pin | undefined>()
+  const [closing, setClosing] = useState(false)
+  useEffect(() => { if (selected) { setShownPin(selected); setClosing(false) } else if (shownPin) setClosing(true) }, [selected])
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const scrollCards = (dir: number) => carouselRef.current?.scrollBy({ left: dir * 296, behavior: 'smooth' })
 
   const toggleCat = (c: Category) => {
     const n = new Set(cats)
@@ -39,23 +49,24 @@ export default function MapPage() {
   const addPin = () => { if (requireMember('drop a pin')) setDropping(true) }
 
   return (
-    <div className={'map-page' + (selected ? '' : ' no-detail')}>
+    <div className="map-page">
       <aside className={'sidebar' + (showFilters ? ' show-filters' : '')}>
         <div className="resort">
-          <div className="resort-logo" title="Resort logo placeholder: add Park City's logo file">PARK CITY</div>
-          <h1 style={{ marginTop: 12 }}>Park City Mountain</h1>
+          <h1>Park City Mountain</h1>
           <p className="small muted">Park City, Utah · Epic Pass resort + town</p>
         </div>
         <div className="row" style={{ gap: 8 }}>
           <input className="search" placeholder="Search runs, lodges, food…" value={q} onChange={e => setQ(e.target.value)} />
           <button className="chip filters-toggle" onClick={() => setShowFilters(!showFilters)}>⚙ Filters</button>
         </div>
+        <div className="filter-group">
+          <div className="eyebrow">Passes accepted</div>
+          <ul className="pass-list">
+            {PASSES.map(p => <li key={p.name}><span className="check">✓</span><div><b>{p.name}</b><span>{p.note}</span></div></li>)}
+          </ul>
+          <button className="btn secondary block" onClick={() => setTickets(true)}>📅 Lift tickets by date</button>
+        </div>
         <div className="filters">
-          <div className="filter-group">
-            <div className="eyebrow">Pass accepted</div>
-            <div className="chips">{PASSES.map(p => <button key={p} className={'chip' + (pass === p ? ' on' : '')} onClick={() => setPass(p)}>{p}</button>)}</div>
-            {pass !== 'Epic' && pass !== 'Day ticket' && <p className="xs muted">Park City takes the Epic Pass. {pass} holders need a day ticket here.</p>}
-          </div>
           <div className="filter-group">
             <div className="eyebrow">On the mountain</div>
             <div className="chips">{ON_MOUNTAIN.map(c => <button key={c} className={'chip' + (cats.has(c) ? ' on' : '')} onClick={() => toggleCat(c)}>{c}</button>)}</div>
@@ -65,7 +76,6 @@ export default function MapPage() {
             <div className="chips">{AROUND_TOWN.map(c => <button key={c.label} className={'chip' + (cats.has(c.cat) ? ' on' : '')} onClick={() => toggleCat(c.cat)}>{c.label}</button>)}</div>
           </div>
         </div>
-        <button className="btn secondary block" onClick={() => setTickets(true)}>📅 Lift tickets by date</button>
         <div className="article-wrap">
           <a className="card article" href={article.url} target="_blank" rel="noreferrer">
             <img src={article.img} alt="" />
@@ -79,7 +89,7 @@ export default function MapPage() {
       <section className="center">
         <div className="stats-row">
           <div className="card stats">{stats.map(s => <div key={s.label} className="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
-          <button className="btn primary" onClick={addPin}>+ Add pin</button>
+          <button className="btn primary add-pin" onClick={addPin}>+ Add pin</button>
         </div>
 
         <div className="map-wrap">
@@ -100,9 +110,13 @@ export default function MapPage() {
 
         <div className="carousel-head">
           <h2>Most-liked pins at Park City</h2>
-          <span className="chip">Sort: Most liked ▾</span>
+          <div className="row" style={{ gap: 8 }}>
+            <span className="chip">Sort: Most liked ▾</span>
+            <button className="arrow" aria-label="Scroll left" onClick={() => scrollCards(-1)}>‹</button>
+            <button className="arrow" aria-label="Scroll right" onClick={() => scrollCards(1)}>›</button>
+          </div>
         </div>
-        <div className="carousel">
+        <div className="carousel" ref={carouselRef}>
           {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
           <div className="add-card">
             <b>{loggedIn ? 'Show your day!' : 'Skied Park City?'}</b>
@@ -112,7 +126,7 @@ export default function MapPage() {
         </div>
       </section>
 
-      {selected && <PinDetail pin={selected} onClose={() => setSelectedId(undefined)} />}
+      {shownPin && <PinDetail pin={shownPin} closing={closing} onClose={() => setSelectedId(undefined)} onClosed={() => { setShownPin(undefined); setClosing(false) }} />}
 
       {tickets && <LiftTicketsModal onClose={() => setTickets(false)} />}
       {dropping && <DropPinModal onClose={() => setDropping(false)} onPost={(title, tip) => {
@@ -124,16 +138,16 @@ export default function MapPage() {
   )
 }
 
-function PinDetail({ pin, onClose }: { pin: Pin; onClose: () => void }) {
+function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boolean; onClose: () => void; onClosed: () => void }) {
   const u = users[pin.user]
   const { requireMember, loggedIn } = useSession()
   const [following, setFollowing] = useState(false)
   const [skied, setSkied] = useState(false)
   const one = pin.photos.length === 1
   return (
-    <aside className="detail">
+    <aside className={'detail' + (closing ? ' closing' : '')} onAnimationEnd={() => closing && onClosed()}>
       <div className="sheet-handle" />
-      <button className="close-x" aria-label="Close" onClick={onClose}>✕</button>
+      <button className="close-x" aria-label="Close pin details" onClick={onClose}>✕</button>
       <div className="row">
         <Link to={pin.user === 'alex' ? '/profile' : `/u/${pin.user}`}><img className="avatar" src={u.avatar} alt="" /></Link>
         <div>
