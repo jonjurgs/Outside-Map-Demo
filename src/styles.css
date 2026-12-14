@@ -271,3 +271,20 @@ textarea.input { min-height: 90px; resize: vertical; }
 @keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .detail, .detail.closing { animation-duration: .01s; } }
+
+/* ---------- Fit map + card tray in one viewport (desktop/tablet) ---------- */
+.pin-card .tip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 901px) and (min-height: 640px) {
+  .center { height: calc(100vh - 68px); position: sticky; top: 68px; gap: 14px; padding: 20px 24px 12px; }
+  .map-wrap { flex: 1 1 auto !important; height: auto; min-height: 240px; }
+  .stats { padding: 10px 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .stats .stat { flex: none; }
+  .stat b { font-size: 18px; }
+  .carousel { padding-bottom: 8px; }
+  .pin-card { width: 260px; padding: 12px 14px; gap: 6px; }
+  .pin-card h3 { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pin-card .media img, .pin-card .media.one img { height: 92px; }
+  .pin-card .tip { -webkit-line-clamp: 1; }
+  .add-card { width: 200px; min-height: 0; padding: 12px; gap: 8px; }
+  .add-card .plus { width: 44px; height: 44px; font-size: 24px; }
+}

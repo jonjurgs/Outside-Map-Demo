@@ -27,7 +27,7 @@ export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: bool
       <div className={'media' + (one ? ' one' : '')}>
         {pin.photos.slice(0, 2).map(p => <img key={p} className="img" src={p} alt="" />)}
       </div>
-      <p className="small muted" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{pin.tip}</p>
+      <p className="small muted tip">{pin.tip}</p>
       <div className="actions" onClick={e => e.stopPropagation()}>
         <button onClick={() => requireMember('like this pin')}>♡ {pin.likes}</button>
         <button onClick={() => requireMember('save tips to your trip')}>+ Use this</button>
