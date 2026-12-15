@@ -91,7 +91,7 @@ export default function MapPage() {
       <div className="carousel">
         <div className="add-card">
           <b>Have you been here?</b>
-          <button className="plus" aria-label="Share your experience" onClick={addPin}>+</button>
+          <button className="plus" aria-label="Share your experience" onClick={addPin}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg></button>
           <span className="small muted">{loggedIn ? 'Share your experience, photos and tips.' : 'Join free to share your experience, photos and tips.'}</span>
         </div>
         {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => selectPin(p.id)} />)}
