@@ -32,7 +32,7 @@ export default function MapPage() {
   const [placeId, setPlaceId] = useState<string | undefined>()
   const [booking, setBooking] = useState<Amenity | undefined>()
   const place = amenities.find(a => a.id === placeId)
-  const openPlace = (id: string) => { setPlaceId(id); setSelectedId(undefined); document.querySelector('.sidebar')?.scrollTo({ top: 0 }); if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const openPlace = (id: string) => { setPlaceId(id); setSelectedId(undefined) }
   const selectPin = (id?: string) => { setSelectedId(id); if (id) setPlaceId(undefined) }
 
   const pins = useMemo(() => {
@@ -42,9 +42,15 @@ export default function MapPage() {
   const shownAmenities = amenities.filter(a => cats.has(a.cat))
   const selected = pins.find(p => p.id === selectedId)
   // Keep the last pin rendered while the panel slides out
-  const [shownPin, setShownPin] = useState<Pin | undefined>()
+  // The right-hand drawer shows either a member pin or a lodging/restaurant place.
+  // Keep the last item rendered while the drawer slides out.
+  type Shown = { kind: 'pin'; pin: Pin } | { kind: 'place'; place: Amenity }
+  const [shown, setShown] = useState<Shown | undefined>()
   const [closing, setClosing] = useState(false)
-  useEffect(() => { if (selected) { setShownPin(selected); setClosing(false) } else if (shownPin) setClosing(true) }, [selected])
+  useEffect(() => {
+    const active: Shown | undefined = selected ? { kind: 'pin', pin: selected } : place ? { kind: 'place', place } : undefined
+    if (active) { setShown(active); setClosing(false) } else if (shown) setClosing(true)
+  }, [selected, place])
   const scrollCards = (e: React.MouseEvent, dir: number) => (e.currentTarget.closest('.tray')?.querySelector('.carousel') as HTMLElement | null)?.scrollBy({ left: dir * 296, behavior: 'smooth' })
 
   const toggleCat = (c: Category) => {
@@ -79,8 +85,7 @@ export default function MapPage() {
 
   return (
     <div className="map-page">
-      <aside className={'sidebar' + (showFilters ? ' show-filters' : '') + (place ? ' has-place' : '')}>
-        {place ? <PlacePanel place={place} onBack={() => setPlaceId(undefined)} onBook={() => setBooking(place)} /> : <>
+      <aside className={'sidebar' + (showFilters ? ' show-filters' : '')}>
         <div className="resort">
           <h1>Park City Mountain</h1>
           <p className="small muted">Park City, Utah · Epic Pass resort + town</p>
@@ -114,7 +119,6 @@ export default function MapPage() {
             <p className="small muted">{article.subhead}</p>
           </a>
         </div>
-        </>}
       </aside>
 
       <section className={'center' + (floatTray ? ' tray-float' : '')}>
@@ -143,7 +147,13 @@ export default function MapPage() {
         {floatTray ? <div className="tray-below">{tray}</div> : tray}
       </section>
 
-      {shownPin && <PinDetail pin={shownPin} closing={closing} onClose={() => setSelectedId(undefined)} onClosed={() => { setShownPin(undefined); setClosing(false) }} />}
+      {shown && (
+        <aside className={'detail' + (closing ? ' closing' : '')} onAnimationEnd={() => { if (closing) { setShown(undefined); setClosing(false) } }}>
+          <div className="sheet-handle" />
+          <button className="close-x" aria-label="Close details" onClick={() => { setSelectedId(undefined); setPlaceId(undefined) }}>✕</button>
+          {shown.kind === 'pin' ? <PinDetail pin={shown.pin} /> : <PlacePanel place={shown.place} onBook={() => setBooking(shown.place)} />}
+        </aside>
+      )}
 
       {tickets && <LiftTicketsModal onClose={() => setTickets(false)} />}
       {booking && <BookModal place={booking} onClose={() => setBooking(undefined)} onDone={msg => { setBooking(undefined); setToast(msg); setTimeout(() => setToast(''), 3500) }} />}
@@ -156,7 +166,7 @@ export default function MapPage() {
   )
 }
 
-function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boolean; onClose: () => void; onClosed: () => void }) {
+function PinDetail({ pin }: { pin: Pin }) {
   const u = users[pin.user]
   const { requireMember, loggedIn, liked, toggleLike } = useSession()
   const isLiked = liked.has(pin.id)
@@ -164,9 +174,7 @@ function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boo
   const [skied, setSkied] = useState(false)
   const one = pin.photos.length === 1
   return (
-    <aside className={'detail' + (closing ? ' closing' : '')} onAnimationEnd={() => closing && onClosed()}>
-      <div className="sheet-handle" />
-      <button className="close-x" aria-label="Close pin details" onClick={onClose}>✕</button>
+    <>
       <div className="row">
         <Link to={pin.user === 'alex' ? '/profile' : `/u/${pin.user}`}><img className="avatar" src={u.avatar} alt="" /></Link>
         <div>
@@ -193,17 +201,16 @@ function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boo
       </div>
       <Link to={`/outing/${pin.outing}#${pin.id}`} className="btn primary block">View {u.name.split(' ')[0]}'s trip →</Link>
       {!loggedIn && <p className="xs muted" style={{ textAlign: 'center' }}>Join free to follow {u.name.split(' ')[0]} and save this tip.</p>}
-    </aside>
+    </>
   )
 }
 
-function PlacePanel({ place, onBack, onBook }: { place: Amenity; onBack: () => void; onBook: () => void }) {
+function PlacePanel({ place, onBook }: { place: Amenity; onBook: () => void }) {
   const d = placeDetails[place.id]
   const tipper = d.tip ? users[d.tip.user] : undefined
   const isFood = place.cat !== 'Lodging'
   return (
     <div className="place-panel">
-      <button className="link back" onClick={onBack}>← Back to filters</button>
       <img className="img place-hero" src={d.img} alt="" />
       <div className="type-tag"><i style={{ background: isFood ? '#F2762E' : '#7B4CE0' }} />{d.kind.toUpperCase()}</div>
       <h2>{place.name}</h2>

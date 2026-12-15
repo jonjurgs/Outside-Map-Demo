@@ -313,13 +313,13 @@ textarea.input { min-height: 90px; resize: vertical; }
   .tray-float .tray-overlay .carousel::after { content: ''; flex: 0 0 1px; }
 }
 
-/* ---------- Place details in the left panel (lodging + restaurants) ---------- */
+/* ---------- Place details in the right drawer (lodging + restaurants) ---------- */
 .pin-amenity.clickable { cursor: pointer; }
 .pin-amenity.selected { width: 38px; height: 38px; font-size: 16px; border-width: 3px; box-shadow: 0 0 0 3px var(--accent), 0 4px 10px rgba(0,0,0,.35); }
-.place-panel { display: flex; flex-direction: column; gap: 10px; animation: place-in .3s cubic-bezier(.22,.61,.36,1) both; }
+.place-panel { display: flex; flex-direction: column; gap: 12px; }
 @keyframes place-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
 .place-panel .back { align-self: flex-start; color: var(--text); text-decoration: none; font-size: 14px; }
-.place-panel .place-hero { height: 170px; border-radius: 12px; }
+.place-panel .place-hero { height: 220px; border-radius: 12px; }
 .place-panel h2 { font-size: 22px; line-height: 1.2; }
 .place-panel .highlights { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
 .member-tip { display: flex; gap: 10px; background: var(--secondary); border-radius: 12px; padding: 10px 12px; }
