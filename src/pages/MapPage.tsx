@@ -129,9 +129,9 @@ export default function MapPage() {
           </div>
         </div>
         <div className="article-wrap">
+          <div className="eyebrow" style={{ marginBottom: 8 }}>Featured · {article.source}</div>
           <a className="card article" href={article.url} target="_blank" rel="noreferrer">
             <img src={article.img} alt="" />
-            <div className="eyebrow">Featured · {article.source}</div>
             <h3>{article.title}</h3>
             <p className="small muted">{article.subhead}</p>
           </a>
