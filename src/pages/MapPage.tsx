@@ -186,10 +186,14 @@ function PinDetail({ pin }: { pin: Pin }) {
       </div>
       <h2>{pin.title}</h2>
       <div className={'media' + (one ? ' one' : '')}>{pin.photos.map(p => <img key={p} className="img" src={p} alt="" />)}</div>
-      <p className="muted" style={{ lineHeight: 1.5 }}>{pin.tip}</p>
+      <div>
+        <div className="eyebrow" style={{ marginBottom: 6 }}>My tip</div>
+        <p className="pin-tip">“{pin.tip}”</p>
+      </div>
+      <Link to={`/outing/${pin.outing}#${pin.id}`} className="btn primary block">View {u.name.split(' ')[0]}'s trip →</Link>
       {pin.gear.length > 0 && (
         <div>
-          <div className="eyebrow" style={{ marginBottom: 6 }}>Gear used</div>
+          <div className="eyebrow" style={{ marginBottom: 6 }}>My gear used</div>
           <div className="gear-grid small">{pin.gear.map(g => <GearCard key={g.item} g={gearCardFor(g)} small />)}</div>
         </div>
       )}
@@ -199,7 +203,6 @@ function PinDetail({ pin }: { pin: Pin }) {
         <button className={'chip' + (skied ? ' on' : '')} onClick={() => requireMember('check in') && setSkied(!skied)}>⛷ I skied here too</button>
         <button className="chip" onClick={() => requireMember('add a tip')}>💬 Add a tip</button>
       </div>
-      <Link to={`/outing/${pin.outing}#${pin.id}`} className="btn primary block">View {u.name.split(' ')[0]}'s trip →</Link>
       {!loggedIn && <p className="xs muted" style={{ textAlign: 'center' }}>Join free to follow {u.name.split(' ')[0]} and save this tip.</p>}
     </>
   )

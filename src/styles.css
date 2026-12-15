@@ -342,3 +342,5 @@ textarea.input { min-height: 90px; resize: vertical; }
 .gear-card.small h3 { font-size: 13px; line-height: 1.25; }
 .gear-card.small .stars { font-size: 12px; }
 .gear-card.small .shop { font-size: 12px; }
+
+.pin-tip { margin: 0; font-weight: 700; font-style: italic; line-height: 1.5; color: var(--text, #000); }
