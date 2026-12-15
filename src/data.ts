@@ -202,3 +202,29 @@ export function ticketPrice(d: Date): number {
   if (day === 5) return 269
   return 249
 }
+
+/* ---------- Lodging and restaurant details (shown in the left panel when a place pin is tapped) ---------- */
+export type PlaceDetail = {
+  img: string; kind: string; price: string; rating: number; reviews: number
+  address: string; hours: string; highlights: string[]
+  tip?: { user: string; text: string }
+  cta: string; partner: string
+}
+export const bookableCats: Category[] = ['Lodging', 'Restaurants', 'Town restaurants']
+export const placeDetails: Record<string, PlaceDetail> = {
+  a16: { img: 'img/lodging-resort.jpg', kind: 'Resort', price: 'from $489 / night', rating: 4.7, reviews: 1284, address: 'Mountain Village, Park City', hours: 'Check-in 4pm · check-out 11am', highlights: ['Ski-in / ski-out', 'Hot tubs at the base', 'Free ski valet'], tip: { user: 'jess', text: 'Ask for a slope-facing room on a high floor. Ski valet saves 20 minutes every morning.' }, cta: 'Book a room', partner: 'the resort' },
+  a17: { img: 'img/lodging-hotel.jpg', kind: 'Hotel', price: 'from $289 / night', rating: 4.5, reviews: 862, address: 'Main Street, Park City', hours: 'Check-in 3pm · check-out 11am', highlights: ['Walk to dinner', 'Free shuttle to the lifts', 'Breakfast included'], tip: { user: 'jess', text: 'Walk to dinner, then take the free shuttle to the lifts in the morning.' }, cta: 'Book a room', partner: 'the hotel' },
+  a18: { img: 'img/lodging-condo.jpg', kind: 'Rental', price: 'from $640 / night', rating: 4.8, reviews: 214, address: 'Canyons Village, Park City', hours: 'Sleeps 8 · 3 night minimum', highlights: ['Gondola 5 minutes away', 'Full kitchen', 'Fireplace and ski lockers'], tip: { user: 'sam', text: 'Great for groups. Stock the kitchen in town before you drive up.' }, cta: 'Check availability', partner: 'the rental host' },
+  a10: { img: 'img/food-fondue.jpg', kind: 'Restaurant', price: '$$', rating: 4.4, reviews: 531, address: 'Resort Center, Mountain Village', hours: 'Open 11am to 8pm', highlights: ['Fondue for two', 'Local beer on tap', 'Live music on Saturdays'], tip: { user: 'maya', text: 'Grab a deck table by 3:30 before the après crowd shows up.' }, cta: 'Reserve a table', partner: 'the restaurant' },
+  a19: { img: 'img/food-chili.jpg', kind: 'Restaurant', price: '$$$', rating: 4.6, reviews: 977, address: 'Main Street, Park City', hours: 'Open 5pm to 10pm', highlights: ['Mountain comfort food', 'Book ahead on weekends', 'Kids menu'], tip: { user: 'jess', text: 'Book a week ahead for Saturday. The bison chili is the move.' }, cta: 'Reserve a table', partner: 'the restaurant' },
+  a20: { img: 'img/ski-base-village.jpg', kind: 'Café', price: '$', rating: 4.8, reviews: 1410, address: 'Lower Main Street, Park City', hours: 'Open 6:30am to 2pm', highlights: ['The best latte in town', 'Breakfast burritos to go', 'Opens before first chair'], tip: { user: 'alex', text: 'Order ahead on the app, the line gets long by 8.' }, cta: 'Order ahead', partner: 'the café' },
+}
+
+/* Turn a pin's "Category: Name" gear line into a gear card (uses the owner's locker rating when we have it) */
+const kindImg: Record<string, string> = { skis: 'img/gear-skis.jpg', snowboard: 'img/gear-snowboard.jpg', goggles: 'img/gear-goggles.jpg', jacket: 'img/gear-jacket.jpg', boots: 'img/gear-boots.jpg', helmet: 'img/gear-helmet.jpg', bindings: 'img/gear-bindings.jpg' }
+export function gearCardFor(g: { item: string; kind: string }): GearItem {
+  const [cat, ...rest] = g.item.split(': ')
+  const name = rest.join(': ') || g.item
+  const known = Object.values(lockers).flat().find(x => x.name === name || name.startsWith(x.name))
+  return { cat, name, rating: known?.rating ?? 4, img: known?.img ?? kindImg[g.kind] ?? 'img/gear-skis.jpg' }
+}

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ResortMap, { MapStyle } from '../components/ResortMap'
-import { PinCard } from '../components/Bits'
-import { DropPinModal, LiftTicketsModal } from '../components/Modals'
-import { Category, Pin, amenities, article, pins as allPins, stats, users } from '../data'
+import { GearCard, PinCard } from '../components/Bits'
+import { BookModal, DropPinModal, LiftTicketsModal } from '../components/Modals'
+import { Amenity, Category, Pin, amenities, article, bookableCats, gearCardFor, pins as allPins, placeDetails, stats, users } from '../data'
 import { useSession } from '../App'
 
 const PASSES = [
@@ -21,7 +21,7 @@ export default function MapPage() {
   const [params] = useSearchParams()
   const floatTray = params.get('tray') !== 'fit'
   const [style, setStyle] = useState<MapStyle>('topo')
-  const [cats, setCats] = useState<Set<Category>>(new Set(['Parking', 'Lodges']))
+  const [cats, setCats] = useState<Set<Category>>(new Set(['Parking', 'Lodges', 'Lodging', 'Town restaurants']))
   const [q, setQ] = useState('')
   const [selectedId, setSelectedId] = useState<string | undefined>()
   const [showFilters, setShowFilters] = useState(false)
@@ -29,6 +29,11 @@ export default function MapPage() {
   const [dropping, setDropping] = useState(false)
   const [myPins, setMyPins] = useState<Pin[]>([])
   const [toast, setToast] = useState('')
+  const [placeId, setPlaceId] = useState<string | undefined>()
+  const [booking, setBooking] = useState<Amenity | undefined>()
+  const place = amenities.find(a => a.id === placeId)
+  const openPlace = (id: string) => { setPlaceId(id); setSelectedId(undefined); document.querySelector('.sidebar')?.scrollTo({ top: 0 }); if (window.innerWidth <= 900) window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const selectPin = (id?: string) => { setSelectedId(id); if (id) setPlaceId(undefined) }
 
   const pins = useMemo(() => {
     const list = [...myPins, ...allPins].filter(p => !q || (p.title + p.tip + users[p.user].name).toLowerCase().includes(q.toLowerCase()))
@@ -66,7 +71,7 @@ export default function MapPage() {
           <button className="plus" aria-label="Share your experience" onClick={addPin}>+</button>
           <span className="small muted">{loggedIn ? 'Share your experience, photos and tips.' : 'Join free to share your experience, photos and tips.'}</span>
         </div>
-        {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => setSelectedId(p.id)} />)}
+        {pins.map(p => <PinCard key={p.id} pin={p} selected={p.id === selectedId} onSelect={() => selectPin(p.id)} />)}
       </div>
     </div>
   )
@@ -74,7 +79,8 @@ export default function MapPage() {
 
   return (
     <div className="map-page">
-      <aside className={'sidebar' + (showFilters ? ' show-filters' : '')}>
+      <aside className={'sidebar' + (showFilters ? ' show-filters' : '') + (place ? ' has-place' : '')}>
+        {place ? <PlacePanel place={place} onBack={() => setPlaceId(undefined)} onBook={() => setBooking(place)} /> : <>
         <div className="resort">
           <h1>Park City Mountain</h1>
           <p className="small muted">Park City, Utah · Epic Pass resort + town</p>
@@ -108,6 +114,7 @@ export default function MapPage() {
             <p className="small muted">{article.subhead}</p>
           </a>
         </div>
+        </>}
       </aside>
 
       <section className={'center' + (floatTray ? ' tray-float' : '')}>
@@ -117,7 +124,7 @@ export default function MapPage() {
         </div>
 
         <div className="map-wrap">
-          <ResortMap style={style} pins={pins} amenities={shownAmenities} selectedId={selectedId} onSelect={setSelectedId} center={floatTray ? [40.628, -111.528] : undefined} />
+          <ResortMap style={style} pins={pins} amenities={shownAmenities} selectedId={selectedId} onSelect={selectPin} selectedAmenityId={placeId} onAmenitySelect={openPlace} isAmenityClickable={a => bookableCats.includes(a.cat) && !!placeDetails[a.id]} focusOffsetY={floatTray && window.innerWidth > 900 ? 190 : 0} center={floatTray ? [40.628, -111.528] : undefined} />
           <div className="style-toggle">
             <button className={'chip' + (style === 'topo' ? ' on' : '')} onClick={() => setStyle('topo')}>Topo</button>
             <button className={'chip' + (style === 'satellite' ? ' on' : '')} onClick={() => setStyle('satellite')}>Satellite</button>
@@ -139,6 +146,7 @@ export default function MapPage() {
       {shownPin && <PinDetail pin={shownPin} closing={closing} onClose={() => setSelectedId(undefined)} onClosed={() => { setShownPin(undefined); setClosing(false) }} />}
 
       {tickets && <LiftTicketsModal onClose={() => setTickets(false)} />}
+      {booking && <BookModal place={booking} onClose={() => setBooking(undefined)} onDone={msg => { setBooking(undefined); setToast(msg); setTimeout(() => setToast(''), 3500) }} />}
       {dropping && <DropPinModal onClose={() => setDropping(false)} onPost={(title, tip) => {
         const p: Pin = { id: 'mine' + Date.now(), user: 'alex', title, tip: tip || 'New pin from Alex.', photos: ['img/ski-powder-bowl.jpg'], likes: 0, when: 'Just now', lat: 40.6440 + Math.random() * 0.02, lng: -111.5350 + Math.random() * 0.03, gear: [], outing: 'o1', sport: 'ski' }
         setMyPins([p, ...myPins]); setDropping(false); setSelectedId(p.id); setToast('Your pin is live for the season.'); setTimeout(() => setToast(''), 3000)
@@ -150,7 +158,8 @@ export default function MapPage() {
 
 function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boolean; onClose: () => void; onClosed: () => void }) {
   const u = users[pin.user]
-  const { requireMember, loggedIn } = useSession()
+  const { requireMember, loggedIn, liked, toggleLike } = useSession()
+  const isLiked = liked.has(pin.id)
   const [following, setFollowing] = useState(false)
   const [skied, setSkied] = useState(false)
   const one = pin.photos.length === 1
@@ -173,10 +182,11 @@ function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boo
       {pin.gear.length > 0 && (
         <div>
           <div className="eyebrow" style={{ marginBottom: 6 }}>Gear used</div>
-          {pin.gear.map(g => <div key={g.item} className="gear-line"><span>{g.item}</span><a className="shop" href="#" onClick={e => e.preventDefault()}>Shop →</a></div>)}
+          <div className="gear-grid small">{pin.gear.map(g => <GearCard key={g.item} g={gearCardFor(g)} small />)}</div>
         </div>
       )}
       <div className="chips">
+        <button className={'chip like' + (isLiked ? ' on' : '')} aria-pressed={isLiked} onClick={() => toggleLike(pin.id)}><span className="heart">{isLiked ? '♥' : '♡'}</span> {isLiked ? 'Liked' : 'Like'} ({pin.likes + (isLiked ? 1 : 0)})</button>
         <button className="chip" onClick={() => requireMember('mark tips as helpful')}>👍 Helpful ({Math.round(pin.likes / 12)})</button>
         <button className={'chip' + (skied ? ' on' : '')} onClick={() => requireMember('check in') && setSkied(!skied)}>⛷ I skied here too</button>
         <button className="chip" onClick={() => requireMember('add a tip')}>💬 Add a tip</button>
@@ -184,5 +194,32 @@ function PinDetail({ pin, closing, onClose, onClosed }: { pin: Pin; closing: boo
       <Link to={`/outing/${pin.outing}#${pin.id}`} className="btn primary block">View {u.name.split(' ')[0]}'s trip →</Link>
       {!loggedIn && <p className="xs muted" style={{ textAlign: 'center' }}>Join free to follow {u.name.split(' ')[0]} and save this tip.</p>}
     </aside>
+  )
+}
+
+function PlacePanel({ place, onBack, onBook }: { place: Amenity; onBack: () => void; onBook: () => void }) {
+  const d = placeDetails[place.id]
+  const tipper = d.tip ? users[d.tip.user] : undefined
+  const isFood = place.cat !== 'Lodging'
+  return (
+    <div className="place-panel">
+      <button className="link back" onClick={onBack}>← Back to filters</button>
+      <img className="img place-hero" src={d.img} alt="" />
+      <div className="type-tag"><i style={{ background: isFood ? '#F2762E' : '#7B4CE0' }} />{d.kind.toUpperCase()}</div>
+      <h2>{place.name}</h2>
+      <div className="row small" style={{ gap: 8 }}>
+        <span className="stars">★</span><b>{d.rating.toFixed(1)}</b><span className="muted">({d.reviews.toLocaleString()} reviews)</span><span className="muted">·</span><b>{d.price}</b>
+      </div>
+      <div className="small muted">{d.address}<br />{d.hours}</div>
+      <ul className="highlights">{d.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+      {d.tip && tipper && (
+        <div className="member-tip">
+          <img className="avatar" src={tipper.avatar} alt="" />
+          <div><b className="small">{tipper.name}</b><p className="small muted">“{d.tip.text}”</p></div>
+        </div>
+      )}
+      <button className="btn primary block" onClick={onBook}>{d.cta}</button>
+      <p className="xs muted" style={{ textAlign: 'center' }}>Booking happens with {d.partner}. Outside may earn a commission.</p>
+    </div>
   )
 }

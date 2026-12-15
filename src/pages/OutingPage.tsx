@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ResortMap from '../components/ResortMap'
-import { StayCard } from '../components/Bits'
-import { alexStays, jessStays, outings, pins, users, ticketPrice } from '../data'
+import { GearCard, StayCard } from '../components/Bits'
+import { alexStays, gearCardFor, jessStays, outings, pins, users, ticketPrice } from '../data'
 import { useSession } from '../App'
 
 const TABS = ['Photos', 'Day by day', 'Lodging', 'Food', 'Parking', 'Activities', 'Gear used', 'Pass & tickets'] as const
@@ -58,8 +58,8 @@ export default function OutingPage() {
         {tab === 'Parking' && <div className="card" style={{ padding: 16 }}><b>Mountain Village lots</b><p className="small muted">Free before 8am on weekdays. Weekends need a reservation. Canyons side has more room until 9.</p></div>}
         {tab === 'Activities' && <div className="card" style={{ padding: 16 }}><b>Olympic Park bobsled</b><p className="small muted">Winter rides, book a week ahead. Snowshoe tours run daily from the base.</p></div>}
         {tab === 'Gear used' && (
-          <div className="card" style={{ padding: 16 }}>
-            {(outingPins[0]?.gear.length ? outingPins[0].gear : [{ item: 'Skis: Rossignol Sender 104 Ti', kind: 'skis' }]).map(g => <div key={g.item} className="gear-line"><span>{g.item}</span><a className="shop" href="#" onClick={e => e.preventDefault()}>Shop →</a></div>)}
+          <div className="gear-grid small">
+            {(outingPins[0]?.gear.length ? outingPins[0].gear : [{ item: 'Skis: Rossignol Sender 104 Ti', kind: 'skis' }]).map(g => <GearCard key={g.item} g={gearCardFor(g)} small />)}
           </div>
         )}
         {tab === 'Pass & tickets' && (

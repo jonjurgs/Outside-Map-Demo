@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Pin, users, Stay, GearItem } from '../data'
 import { useSession } from '../App'
@@ -12,7 +13,9 @@ export function Stars({ value }: { value: number }) {
 
 export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: boolean; onSelect?: () => void }) {
   const u = users[pin.user]
-  const { requireMember } = useSession()
+  const { requireMember, liked, toggleLike } = useSession()
+  const isLiked = liked.has(pin.id)
+  const [pop, setPop] = useState(false)
   const one = pin.photos.length === 1
   return (
     <article className={'card pin-card' + (selected ? ' selected' : '')} onClick={onSelect}>
@@ -29,7 +32,10 @@ export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: bool
       </div>
       <p className="small muted tip">{pin.tip}</p>
       <div className="actions" onClick={e => e.stopPropagation()}>
-        <button onClick={() => requireMember('like this pin')}>♡ {pin.likes}</button>
+        <button className={'like' + (isLiked ? ' on' : '') + (pop ? ' pop' : '')} aria-pressed={isLiked} aria-label={isLiked ? 'Unlike' : 'Like'}
+          onClick={() => { toggleLike(pin.id); setPop(true); setTimeout(() => setPop(false), 300) }}>
+          <span className="heart">{isLiked ? '♥' : '♡'}</span> {pin.likes + (isLiked ? 1 : 0)}
+        </button>
         <button onClick={() => requireMember('save tips to your trip')}>+ Use this</button>
         <button onClick={() => requireMember('share pins')}>↗ Share</button>
       </div>
@@ -53,9 +59,9 @@ export function StayCard({ s }: { s: Stay }) {
   )
 }
 
-export function GearCard({ g }: { g: GearItem }) {
+export function GearCard({ g, small }: { g: GearItem; small?: boolean }) {
   return (
-    <article className="card gear-card">
+    <article className={'card gear-card' + (small ? ' small' : '')}>
       <img className="img" src={g.img} alt="" />
       <div className="eyebrow">{g.cat}</div>
       <h3>{g.name}</h3>

@@ -1,5 +1,5 @@
 import { ReactNode, useMemo, useState } from 'react'
-import { ticketPrice } from '../data'
+import { Amenity, placeDetails, ticketPrice } from '../data'
 
 export function Modal({ children, onClose, wide }: { children: ReactNode; onClose: () => void; wide?: boolean }) {
   return (
@@ -103,6 +103,28 @@ export function DropPinModal({ onClose, onPost }: { onClose: () => void; onPost:
         <span className="chip on">Epic Pass</span><span className="chip">Day ticket</span><span className="chip">+ Gear used</span>
       </div>
       <button className="btn primary block" disabled={!title} onClick={() => onPost(title, tip)}>Post pin</button>
+    </Modal>
+  )
+}
+
+export function BookModal({ place, onClose, onDone }: { place: Amenity; onClose: () => void; onDone: (msg: string) => void }) {
+  const d = placeDetails[place.id]
+  const lodging = place.cat === 'Lodging'
+  const [date, setDate] = useState('2027-01-09')
+  const [nights, setNights] = useState(2)
+  const [guests, setGuests] = useState(2)
+  const [time, setTime] = useState('7:00 PM')
+  return (
+    <Modal onClose={onClose}>
+      <h2>{d.cta}</h2>
+      <p className="small muted">{place.name} · {d.price}</p>
+      <label className="field"><span>{lodging ? 'Check-in' : 'Date'}</span><input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
+      {lodging
+        ? <label className="field"><span>Nights</span><input type="number" min={1} max={14} value={nights} onChange={e => setNights(+e.target.value)} /></label>
+        : <label className="field"><span>Time</span><select value={time} onChange={e => setTime(e.target.value)}>{['5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM'].map(t => <option key={t}>{t}</option>)}</select></label>}
+      <label className="field"><span>{lodging ? 'Guests' : 'Party size'}</span><input type="number" min={1} max={12} value={guests} onChange={e => setGuests(+e.target.value)} /></label>
+      <button className="btn primary block" onClick={() => onDone(`Demo: this would continue to ${d.partner} to finish booking.`)}>Continue to book</button>
+      <p className="xs muted" style={{ textAlign: 'center' }}>Demo only. No booking is made.</p>
     </Modal>
   )
 }

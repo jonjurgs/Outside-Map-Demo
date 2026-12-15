@@ -19,14 +19,21 @@ function avatarIcon(pin: Pin, selected: boolean) {
   })
 }
 
-function amenityIcon(a: Amenity) {
+function amenityIcon(a: Amenity, selected: boolean, clickable: boolean) {
   const s = categoryStyle[a.cat]
-  return L.divIcon({ className: '', html: `<div class="pin-amenity" style="background:${s.color}">${s.icon}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] })
+  const size = selected ? 38 : 28
+  return L.divIcon({ className: '', html: `<div class="pin-amenity${selected ? ' selected' : ''}${clickable ? ' clickable' : ''}" style="background:${s.color}">${s.icon}</div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] })
 }
 
-function FlyTo({ pin }: { pin?: Pin }) {
+// Fly to a target; offsetY (px) keeps it above anything covering the bottom of the map (the card tray)
+function FlyTo({ target, offsetY = 0 }: { target?: { lat: number; lng: number }; offsetY?: number }) {
   const map = useMap()
-  useEffect(() => { if (pin) map.flyTo([pin.lat, pin.lng], Math.max(map.getZoom(), 14), { duration: 0.6 }) }, [pin, map])
+  useEffect(() => {
+    if (!target) return
+    const zoom = Math.max(map.getZoom(), 14)
+    const pt = map.project([target.lat, target.lng], zoom).add([0, offsetY])
+    map.flyTo(map.unproject(pt, zoom), zoom, { duration: 0.6 })
+  }, [target, map, offsetY])
   return null
 }
 
@@ -40,17 +47,22 @@ function Resize() {
   return null
 }
 
-export default function ResortMap({ style, pins, amenities, selectedId, onSelect, center, zoom = 13, interactive = true }: {
+export default function ResortMap({ style, pins, amenities, selectedId, onSelect, selectedAmenityId, onAmenitySelect, isAmenityClickable, focusOffsetY = 0, center, zoom = 13, interactive = true }: {
   style: MapStyle
   pins: Pin[]
   amenities: Amenity[]
   selectedId?: string
   onSelect?: (id: string) => void
+  selectedAmenityId?: string
+  onAmenitySelect?: (id: string) => void
+  isAmenityClickable?: (a: Amenity) => boolean
+  focusOffsetY?: number
   center?: [number, number]
   zoom?: number
   interactive?: boolean
 }) {
   const selected = useMemo(() => pins.find(p => p.id === selectedId), [pins, selectedId])
+  const selectedAmenity = useMemo(() => amenities.find(a => a.id === selectedAmenityId), [amenities, selectedAmenityId])
   return (
     <MapContainer center={center ?? [40.645, -111.528]} zoom={zoom} scrollWheelZoom={interactive} zoomControl={interactive} dragging={interactive} attributionControl>
       {style === 'topo' ? (
@@ -60,9 +72,11 @@ export default function ResortMap({ style, pins, amenities, selectedId, onSelect
       )}
       <TileLayer url={PISTES} maxZoom={18} opacity={0.95} attribution='Pistes © <a href="https://www.opensnowmap.org">OpenSnowMap</a>' />
       <Resize />
-      <FlyTo pin={selected} />
+      <FlyTo target={selected} offsetY={focusOffsetY} />
+      <FlyTo target={selectedAmenity} offsetY={focusOffsetY} />
       {amenities.map(a => (
-        <Marker key={a.id} position={[a.lat, a.lng]} icon={amenityIcon(a)}>
+        <Marker key={a.id} position={[a.lat, a.lng]} icon={amenityIcon(a, a.id === selectedAmenityId, !!isAmenityClickable?.(a))} zIndexOffset={a.id === selectedAmenityId ? 1200 : 0}
+          eventHandlers={{ click: () => { if (isAmenityClickable?.(a)) onAmenitySelect?.(a.id) } }}>
           <Tooltip direction="top" offset={[0, -12]}><b>{a.name}</b><br />{a.note}</Tooltip>
         </Marker>
       ))}

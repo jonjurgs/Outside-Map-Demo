@@ -6,8 +6,8 @@ import OutingPage from './pages/OutingPage'
 import { JoinModal } from './components/Modals'
 import { users } from './data'
 
-type Session = { loggedIn: boolean; setLoggedIn: (v: boolean) => void; requireMember: (why: string) => boolean }
-const SessionCtx = createContext<Session>({ loggedIn: true, setLoggedIn: () => {}, requireMember: () => true })
+type Session = { loggedIn: boolean; setLoggedIn: (v: boolean) => void; requireMember: (why: string) => boolean; liked: Set<string>; toggleLike: (pinId: string) => void }
+const SessionCtx = createContext<Session>({ loggedIn: true, setLoggedIn: () => {}, requireMember: () => true, liked: new Set(), toggleLike: () => {} })
 export const useSession = () => useContext(SessionCtx)
 
 function Nav() {
@@ -52,8 +52,14 @@ function SessionProvider({ children }: { children: ReactNode }) {
     setJoinWhy(why)
     return false
   }
+  // Pins the member has liked (kept for the session so cards and panels agree)
+  const [liked, setLiked] = useState<Set<string>>(new Set())
+  const toggleLike = (pinId: string) => {
+    if (!requireMember('like this pin')) return
+    setLiked(prev => { const n = new Set(prev); n.has(pinId) ? n.delete(pinId) : n.add(pinId); return n })
+  }
   return (
-    <SessionCtx.Provider value={{ loggedIn, setLoggedIn, requireMember }}>
+    <SessionCtx.Provider value={{ loggedIn, setLoggedIn, requireMember, liked, toggleLike }}>
       {children}
       {joinWhy && <JoinModal why={joinWhy} onClose={() => setJoinWhy(null)} onJoin={() => { setLoggedIn(true); setJoinWhy(null) }} />}
     </SessionCtx.Provider>
