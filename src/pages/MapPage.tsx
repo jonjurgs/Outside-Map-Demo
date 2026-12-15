@@ -191,18 +191,17 @@ function PinDetail({ pin }: { pin: Pin }) {
         <p className="pin-tip">“{pin.tip}”</p>
       </div>
       <Link to={`/outing/${pin.outing}#${pin.id}`} className="btn primary block">View {u.name.split(' ')[0]}'s trip →</Link>
+      <div className="chips">
+        <button className={'chip like' + (isLiked ? ' on' : '')} aria-pressed={isLiked} onClick={() => toggleLike(pin.id)}><span className="heart">{isLiked ? '♥' : '♡'}</span> {isLiked ? 'Liked' : 'Like'} ({pin.likes + (isLiked ? 1 : 0)})</button>
+        <button className="chip" onClick={() => requireMember('mark tips as helpful')}>👍 Helpful ({Math.round(pin.likes / 12)})</button>
+        <button className={'chip' + (skied ? ' on' : '')} onClick={() => requireMember('check in') && setSkied(!skied)}>⛷ I skied here too</button>
+      </div>
       {pin.gear.length > 0 && (
         <div>
           <div className="eyebrow" style={{ marginBottom: 6 }}>My gear used</div>
           <div className="gear-grid small">{pin.gear.map(g => <GearCard key={g.item} g={gearCardFor(g)} small />)}</div>
         </div>
       )}
-      <div className="chips">
-        <button className={'chip like' + (isLiked ? ' on' : '')} aria-pressed={isLiked} onClick={() => toggleLike(pin.id)}><span className="heart">{isLiked ? '♥' : '♡'}</span> {isLiked ? 'Liked' : 'Like'} ({pin.likes + (isLiked ? 1 : 0)})</button>
-        <button className="chip" onClick={() => requireMember('mark tips as helpful')}>👍 Helpful ({Math.round(pin.likes / 12)})</button>
-        <button className={'chip' + (skied ? ' on' : '')} onClick={() => requireMember('check in') && setSkied(!skied)}>⛷ I skied here too</button>
-        <button className="chip" onClick={() => requireMember('add a tip')}>💬 Add a tip</button>
-      </div>
       {!loggedIn && <p className="xs muted" style={{ textAlign: 'center' }}>Join free to follow {u.name.split(' ')[0]} and save this tip.</p>}
     </>
   )
