@@ -43,13 +43,13 @@ export type Pin = {
 
 export const pins: Pin[] = [
   { id: 'p1', user: 'alex', title: 'Powder stash off Jupiter lift', tip: 'Go left at the top of Jupiter before 10am. The trees hold snow for days after a storm. Grab lunch at Mid-Mountain Lodge after.', photos: ['img/ski-powder-aspens.jpg', 'img/ski-trees-storm.jpg'], likes: 312, when: 'Today', lat: 40.6265, lng: -111.5465, gear: [{ item: 'Skis: Rossignol Sender 104 Ti', kind: 'skis' }, { item: 'Goggles: Smith 4D MAG', kind: 'goggles' }, { item: 'Jacket: Patagonia Powder Town', kind: 'jacket' }], outing: 'o1', sport: 'ski' },
-  { id: 'p2', user: 'jess', title: 'Best burger: Mid-Mountain Lodge', tip: 'Get there before 11:30 to beat the lunch rush. The deck has the best view on the mountain.', photos: ['img/ski-corduroy-sunrise.jpg'], likes: 248, when: 'Today', lat: 40.6418, lng: -111.5298, gear: [{ item: 'Skis: Blizzard Black Pearl 88', kind: 'skis' }], outing: 'j1', sport: 'ski' },
+  { id: 'p2', user: 'jess', title: 'Best burger: Mid-Mountain Lodge', tip: 'Get there before 11:30 to beat the lunch rush. The deck has the best view on the mountain.', photos: ['img/ski-corduroy-sunrise.jpg'], likes: 248, when: 'Yesterday', lat: 40.6418, lng: -111.5298, gear: [{ item: 'Skis: Blizzard Black Pearl 88', kind: 'skis' }], outing: 'j1', sport: 'ski' },
   { id: 'p3', user: 'sam', title: 'Free parking before 8am', tip: 'The Mountain Village lots fill by 8:15 on weekends. Canyons side has more room until 9.', photos: ['img/board-carve.jpg', 'img/ski-base-village.jpg'], likes: 131, when: 'Yesterday', lat: 40.6533, lng: -111.5046, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
   { id: 'p4', user: 'maya', title: 'Quiet groomers on King Con', tip: 'King Con stays empty after 2pm. Perfect for warming up the kids.', photos: ['img/ski-family.jpg'], likes: 96, when: '2 days ago', lat: 40.6395, lng: -111.5155, gear: [{ item: 'Skis: Atomic Bent 90', kind: 'skis' }], outing: 'm1', sport: 'ski' },
-  { id: 'p5', user: 'lee', title: 'Sunrise from the top of Ninety-Nine 90', tip: 'First chair on a clear morning is worth the alarm. Bring a hand warmer for your phone.', photos: ['img/ski-ridge-sunrise.jpg', 'img/ski-powder-bowl.jpg'], likes: 88, when: '3 days ago', lat: 40.6640, lng: -111.5800, gear: [{ item: 'Skis: Volkl Mantra 102', kind: 'skis' }], outing: 'l1', sport: 'ski' },
+  { id: 'p5', user: 'lee', title: 'Sunrise from the top of Ninety-Nine 90', tip: 'First chair on a clear morning is worth the alarm. Bring a hand warmer for your phone.', photos: ['img/ski-ridge-sunrise.jpg', 'img/ski-powder-bowl.jpg'], likes: 88, when: 'Today', lat: 40.6640, lng: -111.5800, gear: [{ item: 'Skis: Volkl Mantra 102', kind: 'skis' }], outing: 'l1', sport: 'ski' },
   { id: 'p6', user: 'dan', title: 'Chairlift selfie spot', tip: 'Payday lift has the best view of town on the way up.', photos: ['img/ski-chairlift.jpg'], likes: 54, when: 'Last week', lat: 40.6485, lng: -111.5140, gear: [], outing: 'd1', sport: 'ski' },
   { id: 'p7', user: 'sam', title: 'Side hits in the terrain park', tip: 'Pick n Shovel park has fun side hits after a fresh groom.', photos: ['img/board-air.jpg', 'img/board-strap-in.jpg'], likes: 47, when: 'Last week', lat: 40.6455, lng: -111.5225, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
-  { id: 'p8', user: 'nia', title: 'First green run!', tip: 'Home Run is long and gentle. Great for a first day.', photos: ['img/ski-friends-summit.jpg'], likes: 39, when: 'Last week', lat: 40.6500, lng: -111.5205, gear: [], outing: 'n1', sport: 'ski' },
+  { id: 'p8', user: 'nia', title: 'First green run!', tip: 'Home Run is long and gentle. Great for a first day.', photos: ['img/ski-friends-summit.jpg'], likes: 39, when: 'Today', lat: 40.6500, lng: -111.5205, gear: [], outing: 'n1', sport: 'ski' },
 ]
 
 export type Category = 'Parking' | 'Lodges' | 'Bathrooms' | 'Pro shops' | 'Restaurants' | 'Lift tickets' | 'Rentals' | 'Ski school' | 'First aid' | 'Lodging' | 'Town restaurants' | 'Activities'
@@ -137,6 +137,8 @@ export const lockers: Record<string, GearItem[]> = {
     { cat: 'Jacket', name: 'Patagonia Dirt Roamer', rating: 3, img: 'img/gear-jacket.jpg' },
   ],
 }
+
+export const whenRank = (w: string) => ({ 'just now': -1, today: 0, yesterday: 1, '2 days ago': 2, '3 days ago': 3, 'last week': 7 } as Record<string, number>)[w.toLowerCase()] ?? 30
 
 export type Outing = { id: string; user: string; title: string; place: string; dates: string; cover: string; photos: string[]; pass: string; tips: number; upcoming?: boolean; friends?: number }
 

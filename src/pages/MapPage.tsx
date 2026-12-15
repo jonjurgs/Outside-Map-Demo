@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import ResortMap, { MapStyle } from '../components/ResortMap'
 import { GearCard, PinCard } from '../components/Bits'
 import { BookModal, DropPinModal, LiftTicketsModal } from '../components/Modals'
-import { Amenity, Category, Pin, amenities, article, bookableCats, gearCardFor, pins as allPins, placeDetails, stats, users } from '../data'
+import { Amenity, Category, Pin, amenities, article, bookableCats, gearCardFor, pins as allPins, placeDetails, stats, users, whenRank } from '../data'
 import { useSession } from '../App'
 
 const PASSES = [
@@ -29,6 +29,14 @@ export default function MapPage() {
   const [dropping, setDropping] = useState(false)
   const [myPins, setMyPins] = useState<Pin[]>([])
   const [toast, setToast] = useState('')
+  const [sort, setSort] = useState<'liked' | 'recent'>('liked')
+  const [sortOpen, setSortOpen] = useState(false)
+  useEffect(() => {
+    if (!sortOpen) return
+    const close = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('.sort-menu')) setSortOpen(false) }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [sortOpen])
   const [placeId, setPlaceId] = useState<string | undefined>()
   const [booking, setBooking] = useState<Amenity | undefined>()
   const place = amenities.find(a => a.id === placeId)
@@ -37,8 +45,8 @@ export default function MapPage() {
 
   const pins = useMemo(() => {
     const list = [...myPins, ...allPins].filter(p => !q || (p.title + p.tip + users[p.user].name).toLowerCase().includes(q.toLowerCase()))
-    return list.sort((a, b) => b.likes - a.likes)
-  }, [q, myPins])
+    return list.sort((a, b) => sort === 'recent' ? (whenRank(a.when) - whenRank(b.when)) || (b.likes - a.likes) : b.likes - a.likes)
+  }, [q, myPins, sort])
   const shownAmenities = amenities.filter(a => cats.has(a.cat))
   const selected = pins.find(p => p.id === selectedId)
   // Keep the last pin rendered while the panel slides out
@@ -64,9 +72,18 @@ export default function MapPage() {
   const tray = (
     <div className="tray">
       <div className="carousel-head">
-        <h2>Most-liked pins at Park City</h2>
+        <h2>{sort === 'liked' ? 'Most-liked' : 'Most recent'} pins at Park City</h2>
         <div className="row" style={{ gap: 8 }}>
-          <span className="chip">Sort: Most liked ▾</span>
+          <div className="sort-menu">
+            <button className="chip" aria-haspopup="listbox" aria-expanded={sortOpen} onClick={() => setSortOpen(!sortOpen)}>Sort: {sort === 'liked' ? 'Most liked' : 'Most recent'} ▾</button>
+            {sortOpen && (
+              <ul role="listbox" className="sort-options">
+                {([['liked', 'Most liked'], ['recent', 'Most recent']] as const).map(([k, label]) => (
+                  <li key={k} role="option" aria-selected={sort === k} className={sort === k ? 'on' : ''} onClick={() => { setSort(k); setSortOpen(false); document.querySelectorAll('.tray .carousel').forEach(c => c.scrollTo({ left: 0 })) }}>{label}{sort === k && <span>✓</span>}</li>
+                ))}
+              </ul>
+            )}
+          </div>
           <button className="arrow" aria-label="Scroll left" onClick={e => scrollCards(e, -1)}>‹</button>
           <button className="arrow" aria-label="Scroll right" onClick={e => scrollCards(e, 1)}>›</button>
         </div>
