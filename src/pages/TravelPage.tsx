@@ -33,7 +33,7 @@ export default function TravelPage() {
   const featured = featuredBySeason[season].map(id => stays.find(x => x.id === id)!)
   const results = useMemo(() => {
     const q = query.where.trim().toLowerCase()
-    const list = stays.filter(x => (!q || (x.name + x.area + x.kind).toLowerCase().includes(q)) && (query.type === 'Any' || x.kind.split(' · ')[0] === query.type))
+    const list = stays.filter(x => (!q || (x.name + x.location + x.area + x.kind).toLowerCase().includes(q)) && (query.type === 'Any' || x.kind.split(' · ')[0] === query.type))
     return list.sort((a, b) => sort === 'popular' ? b.saves - a.saves : sort === 'rated' ? (b.rating - a.rating) || (b.reviews - a.reviews) : a.addedDaysAgo - b.addedDaysAgo)
   }, [query, sort])
   const pages = Math.max(1, Math.ceil(results.length / PER_PAGE))
@@ -43,14 +43,14 @@ export default function TravelPage() {
   const scrollFeat = (dir: number) => featRef.current?.scrollBy({ left: dir * 466, behavior: 'smooth' })
 
   const asPlace = (x: Stay): Amenity => ({ id: x.id, cat: 'Lodging', name: x.name, lat: 0, lng: 0, note: '' })
-  const asDetail = (x: Stay): PlaceDetail => ({ img: x.img, kind: x.kind, price: `from $${x.price[season]} / night`, rating: x.rating, reviews: x.reviews, address: x.area, hours: '', highlights: x.highlights, cta: x.cta, partner: 'our booking partner' })
+  const asDetail = (x: Stay): PlaceDetail => ({ img: x.img, kind: x.kind, price: `from $${x.price[season]} / night`, rating: x.rating, reviews: x.reviews, address: `${x.area} · ${x.location}`, hours: '', highlights: x.highlights, cta: x.cta, partner: 'our booking partner' })
 
   return (
     <div className="travel-page">
       <header className="travel-head">
-        <div className="eyebrow">Travel  ›  Park City, Utah  ›  Stays</div>
-        <h1>Where to stay in Park City</h1>
-        <p className="muted">Hotels, resorts and rentals picked and reviewed by Outside members. Book with our partners at the same price.</p>
+        <div className="eyebrow">Travel  ›  Stays</div>
+        <h1>Looking for a destination? We've got you covered!</h1>
+        <p className="muted">Hotels, resorts and rentals at ski towns across the U.S., picked and reviewed by Outside members. Book with our partners at the same price.</p>
       </header>
 
       <div className="season-tabs" role="tablist">
@@ -62,7 +62,7 @@ export default function TravelPage() {
       </div>
 
       <form className="stay-search" onSubmit={e => { e.preventDefault(); search() }}>
-        <label><span className="eyebrow">Where</span><input value={where} onChange={e => setWhere(e.target.value)} placeholder="Park City · hotel, area or name" /></label>
+        <label><span className="eyebrow">Where</span><input value={where} onChange={e => setWhere(e.target.value)} placeholder="Resort, town or hotel" /></label>
         <label><span className="eyebrow">Check in – Check out</span><input defaultValue="Fri, Jan 9 – Sun, Jan 11" /></label>
         <label><span className="eyebrow">Guests</span><input defaultValue="2 adults · 1 room" /></label>
         <label><span className="eyebrow">Stay type</span><select value={type} onChange={e => setType(e.target.value)}>{stayTypes.map(t => <option key={t}>{t}</option>)}</select></label>
@@ -92,6 +92,7 @@ export default function TravelPage() {
                 <div className="body">
                   <div className="type-tag"><i style={{ background: '#7B4CE0' }} />{x.kind.toUpperCase()}</div>
                   <h3>{x.name}</h3>
+                  <div className="loc"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>{x.location}</div>
                   <div className="rating-line"><span className="stars">★</span> <b>{x.rating}</b> <span className="muted">({x.reviews.toLocaleString()} reviews) ·</span> <b>from ${x.price[season]} / night</b></div>
                   <p className="small muted">{x.area}</p>
                   <ul className="highlights">{x.highlights.map(h => <li key={h}>{h}</li>)}</ul>
@@ -112,7 +113,7 @@ export default function TravelPage() {
       <section ref={gridTop} style={{ scrollMarginTop: 80 }}>
         <div className="section-row">
           <div>
-            <h2>All {s.label.toLowerCase()} stays in Park City</h2>
+            <h2>All {s.label.toLowerCase()} stays</h2>
             <p className="small muted">{results.length} stays{query.where || query.type !== 'Any' ? ' match your search' : ''} · prices for Jan 9–11, 2 adults</p>
           </div>
           <div className="row sort-chips" style={{ gap: 8 }}>
@@ -122,7 +123,7 @@ export default function TravelPage() {
             ))}
           </div>
         </div>
-        {shown.length === 0 && <p className="muted">No stays match. Try another area or stay type.</p>}
+        {shown.length === 0 && <p className="muted">No stays match. Try another resort, town or stay type.</p>}
         <div className="stay-grid">
           {shown.map(x => (
             <article key={x.id} className="card stay-card" onClick={() => setBooking(x)}>
@@ -133,6 +134,7 @@ export default function TravelPage() {
               <div className="body">
                 <div className="type-tag"><i style={{ background: '#7B4CE0' }} />{x.kind.toUpperCase()}</div>
                 <h3>{x.name}</h3>
+                  <div className="loc"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>{x.location}</div>
                 <p className="small muted">{x.area}</p>
                 <div className="small"><span className="stars">★</span> <b>{x.rating}</b> <span className="muted">({x.reviews.toLocaleString()})</span></div>
                 <div className="foot">
@@ -157,7 +159,7 @@ export default function TravelPage() {
         <div className="section-row">
           <div>
             <h2>Plan your trip: stories from Outside</h2>
-            <p className="small muted">Park City guides from SKI, Outside, Trail Runner and more.</p>
+            <p className="small muted">Resort and lodging guides from SKI, Outside, Trail Runner and more.</p>
           </div>
           <div className="row" style={{ gap: 8 }}>
             <button className="arrow" aria-label="Scroll left" onClick={() => readRef.current?.scrollBy({ left: -340, behavior: 'smooth' })}>‹</button>

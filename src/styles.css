@@ -435,3 +435,5 @@ textarea.input { min-height: 90px; resize: vertical; }
 .pin-card.selected { transform: translateY(-10px); box-shadow: 0 10px 22px rgba(0,0,0,.18); }
 /* While a card is selected, leave room at the row's end so even the last cards can slide into the second slot. */
 .carousel:has(.pin-card.selected)::after { content: ''; flex: none; width: max(0px, calc(100% - 600px)); }
+.travel-page .loc { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; margin-top: -2px; }
+.travel-page .loc svg { flex: none; color: #ED0505; }
