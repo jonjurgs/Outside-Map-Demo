@@ -429,3 +429,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 .read-card:hover h3 { text-decoration: underline; }
 @media (max-width: 1200px) { .article-row { grid-auto-columns: calc((100% - 48px) / 3); } }
 @media (max-width: 900px) { .article-row { grid-auto-columns: 78%; gap: 12px; } }
+/* Selected outing card lifts 10px (Jon, Dec 16). Carousel gets top room so the lift isn't clipped. */
+.carousel { padding-top: 10px; margin-top: -10px; }
+.pin-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.pin-card.selected { transform: translateY(-10px); box-shadow: 0 10px 22px rgba(0,0,0,.18); }
+/* While a card is selected, leave room at the row's end so even the last cards can slide into the second slot. */
+.carousel:has(.pin-card.selected)::after { content: ''; flex: none; width: max(0px, calc(100% - 600px)); }

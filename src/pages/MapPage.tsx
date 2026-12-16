@@ -59,6 +59,20 @@ export default function MapPage() {
     const active: Shown | undefined = selected ? { kind: 'pin', pin: selected } : place ? { kind: 'place', place } : undefined
     if (active) { setShown(active); setClosing(false) } else if (shown) setClosing(true)
   }, [selected, place])
+  // Avatar clicked on the map: slide each card row so the selected card sits second.
+  const [mapPick, setMapPick] = useState(0)
+  const selectPinFromMap = (id?: string) => { selectPin(id); if (id) setMapPick(n => n + 1) }
+  useEffect(() => {
+    if (!mapPick || !selectedId) return
+    requestAnimationFrame(() => document.querySelectorAll<HTMLElement>('.tray .carousel').forEach(row => {
+      const card = row.querySelector<HTMLElement>(`[data-pin="${selectedId}"]`)
+      if (!card || !row.offsetParent) return
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 16
+      const prev = card.previousElementSibling as HTMLElement | null
+      const delta = card.getBoundingClientRect().left - row.getBoundingClientRect().left
+      row.scrollTo({ left: row.scrollLeft + delta - (prev ? prev.offsetWidth + gap : 0), behavior: 'smooth' })
+    }))
+  }, [mapPick])
   const scrollCards = (e: React.MouseEvent, dir: number) => (e.currentTarget.closest('.tray')?.querySelector('.carousel') as HTMLElement | null)?.scrollBy({ left: dir * 296, behavior: 'smooth' })
 
   const toggleCat = (c: Category) => {
@@ -145,7 +159,7 @@ export default function MapPage() {
         </div>
 
         <div className="map-wrap">
-          <ResortMap style={style} pins={pins} amenities={shownAmenities} selectedId={selectedId} onSelect={selectPin} selectedAmenityId={placeId} onAmenitySelect={openPlace} isAmenityClickable={a => bookableCats.includes(a.cat) && !!placeDetails[a.id]} focusOffsetY={floatTray && window.innerWidth > 900 ? 190 : 0} center={floatTray ? [40.628, -111.528] : undefined} />
+          <ResortMap style={style} pins={pins} amenities={shownAmenities} selectedId={selectedId} onSelect={selectPinFromMap} selectedAmenityId={placeId} onAmenitySelect={openPlace} isAmenityClickable={a => bookableCats.includes(a.cat) && !!placeDetails[a.id]} focusOffsetY={floatTray && window.innerWidth > 900 ? 190 : 0} center={floatTray ? [40.628, -111.528] : undefined} />
           <div className="style-toggle">
             <button className={'chip' + (style === 'topo' ? ' on' : '')} onClick={() => setStyle('topo')}>Topo</button>
             <button className={'chip' + (style === 'satellite' ? ' on' : '')} onClick={() => setStyle('satellite')}>Satellite</button>

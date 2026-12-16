@@ -18,7 +18,7 @@ export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: bool
   const [pop, setPop] = useState(false)
   const one = pin.photos.length === 1
   return (
-    <article className={'card pin-card' + (selected ? ' selected' : '')} onClick={onSelect}>
+    <article className={'card pin-card' + (selected ? ' selected' : '')} data-pin={pin.id} onClick={onSelect}>
       <div className="row">
         <img className="avatar" src={u.avatar} alt="" />
         <div>
