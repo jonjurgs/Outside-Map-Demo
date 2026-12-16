@@ -1,5 +1,5 @@
 import { ReactNode, useMemo, useState } from 'react'
-import { Amenity, placeDetails, ticketPrice } from '../data'
+import { Amenity, PlaceDetail, placeDetails, ticketPrice } from '../data'
 
 export function Modal({ children, onClose, wide }: { children: ReactNode; onClose: () => void; wide?: boolean }) {
   return (
@@ -107,8 +107,8 @@ export function DropPinModal({ onClose, onPost }: { onClose: () => void; onPost:
   )
 }
 
-export function BookModal({ place, onClose, onDone }: { place: Amenity; onClose: () => void; onDone: (msg: string) => void }) {
-  const d = placeDetails[place.id]
+export function BookModal({ place, detail, onClose, onDone }: { place: Amenity; detail?: PlaceDetail; onClose: () => void; onDone: (msg: string) => void }) {
+  const d = detail ?? placeDetails[place.id]
   const lodging = place.cat === 'Lodging'
   const [date, setDate] = useState('2027-01-09')
   const [nights, setNights] = useState(2)

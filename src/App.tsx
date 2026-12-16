@@ -3,6 +3,7 @@ import { NavLink, Route, Routes, Link, useLocation } from 'react-router-dom'
 import MapPage from './pages/MapPage'
 import ProfilePage from './pages/ProfilePage'
 import OutingPage from './pages/OutingPage'
+import TravelPage from './pages/TravelPage'
 import { JoinModal } from './components/Modals'
 import { users } from './data'
 
@@ -23,6 +24,7 @@ function Nav() {
         <NavLink to="/profile">Outings</NavLink>
         <NavLink to="/profile/gear">Gear</NavLink>
         <NavLink to="/u/jess">Community</NavLink>
+        <NavLink to="/travel">Travel</NavLink>
       </nav>
       <div className="account">
         <button className="demo-toggle" title="Demo only: switch between a member and a logged-out visitor" onClick={() => setLoggedIn(!loggedIn)}>
@@ -74,6 +76,7 @@ export default function App() {
       <main key={loc.pathname.split('/')[1]}>
         <Routes>
           <Route path="/" element={<MapPage />} />
+          <Route path="/travel" element={<TravelPage />} />
           <Route path="/profile" element={<ProfilePage userId="alex" />} />
           <Route path="/profile/:tab" element={<ProfilePage userId="alex" />} />
           <Route path="/u/:userId" element={<ProfilePage />} />

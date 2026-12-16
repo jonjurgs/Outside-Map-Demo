@@ -37,7 +37,7 @@ export default function MapPage() {
     document.addEventListener('mousedown', close)
     return () => document.removeEventListener('mousedown', close)
   }, [sortOpen])
-  const [placeId, setPlaceId] = useState<string | undefined>()
+  const [placeId, setPlaceId] = useState<string | undefined>(params.get('place') || undefined)
   const [booking, setBooking] = useState<Amenity | undefined>()
   const place = amenities.find(a => a.id === placeId)
   const openPlace = (id: string) => { setPlaceId(id); setSelectedId(undefined) }
