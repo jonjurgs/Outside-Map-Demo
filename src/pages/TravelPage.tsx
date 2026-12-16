@@ -97,7 +97,7 @@ export default function TravelPage() {
                   <p className="small muted">{x.area}</p>
                   <ul className="highlights">{x.highlights.map(h => <li key={h}>{h}</li>)}</ul>
                   {x.tip && u && (
-                    <div className="member-tip"><img className="avatar" src={u.avatar} alt="" /><div><b className="small">{u.name} · member tip</b><p className="small muted">“{x.tip.text}”</p></div></div>
+                    <Link className="member-tip" to={x.tip.user === 'alex' ? '/profile' : `/u/${x.tip.user}`} aria-label={`View ${u.name}'s profile`}><img className="avatar" src={u.avatar} alt="" /><div><b className="small">{u.name} · member tip</b><p className="small muted">“{x.tip.text}”</p></div><span className="go" aria-hidden="true">›</span></Link>
                   )}
                   <div className="row" style={{ gap: 10 }}>
                     <button className="btn primary" style={{ flex: 1 }} onClick={() => setBooking(x)}>{x.cta}</button>
