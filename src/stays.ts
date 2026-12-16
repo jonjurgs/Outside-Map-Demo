@@ -56,3 +56,15 @@ export const featuredBySeason: Record<Season, string[]> = {
 }
 
 export const stayTypes = ['Any', 'Resort', 'Hotel', 'Boutique hotel', 'Vacation rental', 'Cabin rental', 'Condo', 'Budget hotel']
+
+// Related reading from Outside's brands (real articles; our own photos as thumbnails)
+export type Article = { source: string; title: string; dek: string; url: string; img: string; seasons: Season[] }
+export const travelArticles: Article[] = [
+  { source: 'SKI', title: 'Where to Stay in Park City—and the Best Deals to Book Right Now', dek: 'Hotels and condos by travel style: families, couples, budget and luxury.', url: 'https://www.skimag.com/ski-resort-life/lodging/lodging-guide-park-city-utah/', img: 'img/stays/lodge-skiin-dusk.jpg', seasons: ['winter', 'spring'] },
+  { source: 'SKI', title: 'Everything I Wish I Knew Before Skiing Park City For The First Time', dek: 'How to tackle the U.S.\'s largest ski resort.', url: 'https://www.skimag.com/ski-resort-life/first-time-park-city/', img: 'img/article-park-city.jpg', seasons: ['winter', 'spring'] },
+  { source: 'SKI', title: 'Where to Eat, Sleep, Drink, and Play in Park City, Utah', dek: 'A ski-town guide to Main Street and beyond.', url: 'https://www.skimag.com/ski-resort-life/lodging/ski-town-park-city-utah/', img: 'img/stays/hotel-mainstreet.jpg', seasons: ['winter', 'spring', 'summer', 'fall'] },
+  { source: 'SKI', title: 'How to Find the Best Lodging Deals in Resort Towns', dek: 'Book early, stay a little farther out, and more ways to save.', url: 'https://www.skimag.com/ski-resort-life/lodging/why-ski-resort-lodging-has-gotten-so-expensive-and-how-to-find-the-best-deals/', img: 'img/stays/motel-lodge.jpg', seasons: ['winter', 'spring', 'fall'] },
+  { source: 'Outside', title: 'My Hometown: Olympic Freeskier Joss Christensen on Park City, Utah', dek: 'A local Olympian\'s favorite spots in town.', url: 'https://www.outsideonline.com/adventure-travel/destinations/my-hometown-olympic-freeskier-joss-christensen-park-city-utah/', img: 'img/ski-ridge-sunrise.jpg', seasons: ['winter', 'spring', 'summer', 'fall'] },
+  { source: 'SKI', title: 'Best Places to Stay in Deer Valley, Utah', dek: 'Where to stay on Park City\'s ski-only neighbor.', url: 'https://www.skimag.com/ski-resort-life/lodging/best-hotels-in-deer-valley/', img: 'img/stays/lodge-lobby.jpg', seasons: ['winter'] },
+  { source: 'Trail Runner', title: 'Best in Dirt: Park City, UT', dek: 'High-altitude trails, races and local tips for runners.', url: 'https://www.trailrunnermag.com/destinations/northwest-destinations/best-in-dirt-park-city-ut/', img: 'img/stays/cabin-forest.jpg', seasons: ['summer', 'fall'] },
+]

@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useSession } from '../App'
 import { Amenity, PlaceDetail, users } from '../data'
-import { Season, Stay, featuredBySeason, seasons, stayTypes, stays } from '../stays'
+import { Season, Stay, featuredBySeason, seasons, stayTypes, stays, travelArticles } from '../stays'
 import { BookModal } from '../components/Modals'
 
 type Sort = 'popular' | 'rated' | 'recent'
@@ -23,6 +23,7 @@ export default function TravelPage() {
   const [toast, setToast] = useState('')
   const featRef = useRef<HTMLDivElement>(null)
   const gridTop = useRef<HTMLDivElement>(null)
+  const readRef = useRef<HTMLDivElement>(null)
 
   const setSeason = (id: Season) => { setParams({ season: id }); setPage(1) }
   const toggleSave = (id: string) => {
@@ -150,6 +151,32 @@ export default function TravelPage() {
           </nav>
         )}
         <p className="xs muted" style={{ textAlign: 'center' }}>Showing {results.length ? (page - 1) * PER_PAGE + 1 : 0}–{Math.min(page * PER_PAGE, results.length)} of {results.length} stays</p>
+      </section>
+
+      <section>
+        <div className="section-row">
+          <div>
+            <h2>Plan your trip: stories from Outside</h2>
+            <p className="small muted">Park City guides from SKI, Outside, Trail Runner and more.</p>
+          </div>
+          <div className="row" style={{ gap: 8 }}>
+            <button className="arrow" aria-label="Scroll left" onClick={() => readRef.current?.scrollBy({ left: -340, behavior: 'smooth' })}>‹</button>
+            <button className="arrow" aria-label="Scroll right" onClick={() => readRef.current?.scrollBy({ left: 340, behavior: 'smooth' })}>›</button>
+          </div>
+        </div>
+        <div className="article-row" ref={readRef}>
+          {[...travelArticles].sort((a, b) => Number(b.seasons.includes(season)) - Number(a.seasons.includes(season))).map(a => (
+            <a key={a.url} className="card read-card" href={a.url} target="_blank" rel="noreferrer">
+              <img src={a.img} alt="" />
+              <div className="body">
+                <div className="eyebrow">{a.source}</div>
+                <h3>{a.title}</h3>
+                <p className="small muted">{a.dek}</p>
+                <span className="small read-more">Read on {a.source === 'Outside' ? 'outsideonline.com' : a.source === 'SKI' ? 'skimag.com' : 'trailrunnermag.com'} ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
 
       {booking && <BookModal place={asPlace(booking)} detail={asDetail(booking)} onClose={() => setBooking(undefined)} onDone={m => { setBooking(undefined); setToast(m); setTimeout(() => setToast(''), 3000) }} />}
