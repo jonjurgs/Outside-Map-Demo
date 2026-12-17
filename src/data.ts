@@ -193,6 +193,14 @@ export const article = {
   url: 'https://www.skimag.com/ski-resort-life/first-time-park-city/',
 }
 
+// Outside editor who reviewed the resort (first card in the tray; opens the article in the right panel)
+export const editor = {
+  name: 'Jamie Aranoff',
+  role: 'SKI Magazine editor',
+  avatar: 'img/avatars/editor-jamie.jpg',
+  reviewed: 'Resort review · Park City Mountain',
+}
+
 // Sample lift ticket window prices for the demo. At launch these come from Park City directly.
 export function ticketPrice(d: Date): number {
   const day = d.getDay()
