@@ -11,6 +11,10 @@ export function Stars({ value }: { value: number }) {
   )
 }
 
+export function EditorBadge() {
+  return <span className="editor-badge" title="Outside editor"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.4 3.2 1.4 3.2-3 1.7-.9 3.3-3.4-.4L12 22l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.5 12 2.1 8.8l3-1.7.9-3.3 3.4.4z" fill="currentColor"/></svg>Editor</span>
+}
+
 export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: boolean; onSelect?: () => void }) {
   const u = users[pin.user]
   const { requireMember, liked, toggleLike } = useSession()
@@ -18,11 +22,11 @@ export function PinCard({ pin, selected, onSelect }: { pin: Pin; selected?: bool
   const [pop, setPop] = useState(false)
   const one = pin.photos.length === 1
   return (
-    <article className={'card pin-card' + (selected ? ' selected' : '')} data-pin={pin.id} onClick={onSelect}>
-      <div className="row">
+    <article className={'card pin-card' + (selected ? ' selected' : '') + (u.editor ? ' editor' : '')} data-pin={pin.id} onClick={onSelect}>
+      <div className={'row' + (u.editor ? ' editor-head' : '')}>
         <img className="avatar" src={u.avatar} alt="" />
         <div>
-          <div style={{ fontWeight: 600, fontSize: 15 }}>{u.name}</div>
+          <div style={{ fontWeight: 600, fontSize: 15 }}>{u.name}{u.editor && <EditorBadge />}</div>
           <div className="xs muted">{u.pass} · {pin.when}</div>
         </div>
       </div>

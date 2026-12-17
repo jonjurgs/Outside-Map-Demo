@@ -444,7 +444,8 @@ a.member-tip:hover { background: #e8e8e8; }
 a.member-tip:hover b { text-decoration: underline; }
 /* Editor review card (Jon, Dec 17) */
 .editor-badge { display: inline-flex; align-items: center; gap: 3px; background: #000; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px 2px 5px; border-radius: 999px; vertical-align: 2px; margin-left: 4px; }
-.editor-card { background: #fff; }
-.editor-card .read-review { margin-top: auto; font-weight: 700; color: var(--link); }
-.editor-card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.editor-card .media img { width: 100%; object-fit: cover; }
+/* Editor pin: yellow header band down to the title (Jon, Dec 17) */
+.pin-card.editor .editor-head { background: var(--accent); margin: -16px -16px 0; padding: 14px 16px 12px; border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0; }
+.pin-card.editor .editor-head .muted { color: #3a3a3a; }
+.pin-card.editor .editor-badge { color: var(--accent); }
+@media (max-width: 900px) { .center:not(.tray-float) .pin-card.editor .editor-head { margin: -12px -14px 0; padding: 12px 14px 10px; } }

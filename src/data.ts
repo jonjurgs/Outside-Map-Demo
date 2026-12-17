@@ -12,6 +12,7 @@ export type User = {
   followers: number
   days: number
   places: string[]
+  editor?: boolean // Outside editor: EDITOR badge + yellow card header, pinned first in the tray
 }
 
 const av = (n: number) => `img/avatars/a${n}.jpg`
@@ -23,6 +24,7 @@ export const users: Record<string, User> = {
   maya: { id: 'maya', name: 'Maya Chen', handle: 'mayac', avatar: av(2), pass: 'Ikon Pass', home: 'Denver', bio: 'Tree skiing and good coffee.', following: 64, followers: 210, days: 28, places: ['Park City', 'Alta'] },
   dan: { id: 'dan', name: 'Dan Brooks', handle: 'danb', avatar: av(3), pass: 'Day ticket', home: 'Chicago', bio: 'Once-a-year ski trip with the crew.', following: 40, followers: 38, days: 6, places: ['Park City'] },
   lee: { id: 'lee', name: 'Lee Walsh', handle: 'leew', avatar: av(5), pass: 'Epic Pass', home: 'Park City', bio: 'Local. Groomers at 9, tram laps at Snowbird on weekends.', following: 300, followers: 820, days: 74, places: ['Park City', 'Snowbird'] },
+  jamie: { id: 'jamie', name: 'Jamie Aranoff', handle: 'jamiea', avatar: 'img/avatars/editor-jamie.jpg', pass: 'SKI Magazine editor', home: 'Boulder', bio: 'Editor at SKI Magazine. Reviews resorts across the West, one first chair at a time.', following: 410, followers: 18400, days: 96, places: ['Park City', 'Deer Valley', 'Jackson Hole', 'Mammoth', 'Vail'], editor: true },
   nia: { id: 'nia', name: 'Nia Ford', handle: 'niaf', avatar: av(0), pass: 'Epic Pass', home: 'Austin', bio: 'Learning to ski, one green run at a time.', following: 22, followers: 19, days: 4, places: ['Park City'] },
 }
 
@@ -42,6 +44,7 @@ export type Pin = {
 }
 
 export const pins: Pin[] = [
+  { id: 'ed1', user: 'jamie', title: 'Editor review: Park City for first-timers', tip: 'Start your first morning at Canyons Village. The lines are shorter than at Mountain Village, and the Red Pine gondola gets you to easy blue terrain fast.', photos: ['img/article-park-city.jpg', 'img/ski-ridge-sunrise.jpg'], likes: 486, when: 'This week', lat: 40.6385, lng: -111.5235, gear: [{ item: 'Skis: Blizzard Black Pearl 88', kind: 'skis' }, { item: 'Goggles: Smith 4D MAG', kind: 'goggles' }], outing: 'e1', sport: 'ski' },
   { id: 'p1', user: 'alex', title: 'Powder stash off Jupiter lift', tip: 'Go left at the top of Jupiter before 10am. The trees hold snow for days after a storm. Grab lunch at Mid-Mountain Lodge after.', photos: ['img/ski-powder-aspens.jpg', 'img/ski-trees-storm.jpg'], likes: 312, when: 'Today', lat: 40.6265, lng: -111.5465, gear: [{ item: 'Skis: Rossignol Sender 104 Ti', kind: 'skis' }, { item: 'Goggles: Smith 4D MAG', kind: 'goggles' }, { item: 'Jacket: Patagonia Powder Town', kind: 'jacket' }], outing: 'o1', sport: 'ski' },
   { id: 'p2', user: 'jess', title: 'Best burger: Mid-Mountain Lodge', tip: 'Get there before 11:30 to beat the lunch rush. The deck has the best view on the mountain.', photos: ['img/ski-corduroy-sunrise.jpg'], likes: 248, when: 'Yesterday', lat: 40.6418, lng: -111.5298, gear: [{ item: 'Skis: Blizzard Black Pearl 88', kind: 'skis' }], outing: 'j1', sport: 'ski' },
   { id: 'p3', user: 'sam', title: 'Free parking before 8am', tip: 'The Mountain Village lots fill by 8:15 on weekends. Canyons side has more room until 9.', photos: ['img/board-carve.jpg', 'img/ski-base-village.jpg'], likes: 131, when: 'Yesterday', lat: 40.6533, lng: -111.5046, gear: [{ item: 'Snowboard: Burton Custom', kind: 'snowboard' }], outing: 's1', sport: 'snowboard' },
@@ -153,6 +156,7 @@ export const outings: Outing[] = [
   { id: 'm1', user: 'maya', title: 'Groomer day', place: 'Park City Mountain', dates: 'Dec 11', cover: 'img/ski-family.jpg', photos: ['img/ski-family.jpg'], pass: 'Ikon Pass', tips: 1 },
   { id: 'l1', user: 'lee', title: 'Dawn patrol', place: 'Park City Mountain', dates: 'Dec 10', cover: 'img/ski-ridge-sunrise.jpg', photos: ['img/ski-ridge-sunrise.jpg', 'img/ski-powder-bowl.jpg'], pass: 'Epic Pass', tips: 2 },
   { id: 'd1', user: 'dan', title: 'Crew trip', place: 'Park City Mountain', dates: 'Dec 5', cover: 'img/ski-chairlift.jpg', photos: ['img/ski-chairlift.jpg'], pass: 'Day ticket', tips: 1 },
+  { id: 'e1', user: 'jamie', title: 'Reviewing Park City Mountain', place: 'Park City, Utah', dates: 'Dec 8 – Dec 11', cover: 'img/article-park-city.jpg', photos: ['img/article-park-city.jpg', 'img/ski-ridge-sunrise.jpg', 'img/ski-base-village.jpg'], pass: 'SKI Magazine', tips: 1 },
   { id: 'n1', user: 'nia', title: 'First day on skis', place: 'Park City Mountain', dates: 'Dec 4', cover: 'img/ski-friends-summit.jpg', photos: ['img/ski-friends-summit.jpg'], pass: 'Day ticket', tips: 1 },
 ]
 
@@ -193,13 +197,6 @@ export const article = {
   url: 'https://www.skimag.com/ski-resort-life/first-time-park-city/',
 }
 
-// Outside editor who reviewed the resort (first card in the tray; opens the article in the right panel)
-export const editor = {
-  name: 'Jamie Aranoff',
-  role: 'SKI Magazine editor',
-  avatar: 'img/avatars/editor-jamie.jpg',
-  reviewed: 'Resort review · Park City Mountain',
-}
 
 // Sample lift ticket window prices for the demo. At launch these come from Park City directly.
 export function ticketPrice(d: Date): number {
