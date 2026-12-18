@@ -497,3 +497,25 @@ a.member-tip:hover b { text-decoration: underline; }
   .featured-outing.editor .author { margin: -20px -20px 0; }
 }
 @media (min-width: 600px) and (max-width: 900px) { .outing-grid { grid-template-columns: 1fr 1fr; } }
+/* ---------- Gear landing (Jon, Dec 17) ---------- */
+.product-hero, .product-photo { background-color: #ececec; background-size: cover; background-position: center; }
+.featured-gear .hero { height: 300px; }
+.featured-gear .price, .product-card .price { font-size: 18px; }
+.used-by { display: flex; align-items: center; gap: 8px; }
+.used-by .faces { display: flex; }
+.used-by .faces .avatar { width: 24px; height: 24px; border: 2px solid #fff; margin-left: -6px; }
+.used-by .faces .avatar:first-child { margin-left: 0; }
+.product-card { cursor: default; }
+.product-card .photo { height: 260px; }
+.product-card .foot { padding-top: 4px; }
+.product-card .btn.block { margin-top: 6px; }
+.btn[disabled] { opacity: .6; cursor: default; }
+@media (max-width: 900px) { .featured-gear .hero { height: 220px; } .product-card .photo { height: 240px; } }
+@media (max-width: 600px) {
+  .gear-page .stay-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gear-page .product-card .photo { height: 150px; padding: 8px; }
+  .gear-page .product-card .body { padding: 12px; }
+  .gear-page .product-card h3 { font-size: 14px; }
+  .gear-page .product-card .foot { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .gear-page .product-card .btn.block { font-size: 12px; padding: 8px 6px; }
+}
