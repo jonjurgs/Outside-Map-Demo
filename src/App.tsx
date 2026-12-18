@@ -1,10 +1,10 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
-import { NavLink, Route, Routes, Link, useLocation } from 'react-router-dom'
+import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom'
 import MapPage from './pages/MapPage'
 import ProfilePage from './pages/ProfilePage'
 import OutingPage from './pages/OutingPage'
 import TravelPage from './pages/TravelPage'
-import CommunityPage from './pages/CommunityPage'
+import OutingsPage from './pages/OutingsPage'
 import GearPage from './pages/GearPage'
 import { JoinModal } from './components/Modals'
 import { users } from './data'
@@ -23,9 +23,8 @@ function Nav() {
       <Link to="/" className="logo"><img src="img/outside-logo.svg" alt="Outside" /></Link>
       <nav className={'links' + (open ? ' open' : '')} onClick={() => setOpen(false)}>
         <NavLink to="/" end>Map</NavLink>
-        <NavLink to="/profile">Outings</NavLink>
+        <NavLink to="/outings">Outings</NavLink>
         <NavLink to="/gear">Gear</NavLink>
-        <NavLink to="/community">Community</NavLink>
         <NavLink to="/travel">Travel</NavLink>
       </nav>
       <div className="account">
@@ -79,7 +78,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<MapPage />} />
           <Route path="/travel" element={<TravelPage />} />
-          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/outings" element={<OutingsPage />} />
+          <Route path="/community" element={<Navigate to="/outings" replace />} />
           <Route path="/gear" element={<GearPage />} />
           <Route path="/profile" element={<ProfilePage userId="alex" />} />
           <Route path="/profile/:tab" element={<ProfilePage userId="alex" />} />
