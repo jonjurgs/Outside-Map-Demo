@@ -17,7 +17,7 @@ const Pin = () => (
 )
 const EditorBadge = () => <span className="editor-badge">✎ Editor</span>
 
-export default function CommunityPage() {
+export default function OutingsPage() {
   const [params, setParams] = useSearchParams()
   const where = params.get('where') ?? ''
   const q = where.trim().toLowerCase()
@@ -61,7 +61,7 @@ export default function CommunityPage() {
   return (
     <div className="travel-page community-page">
       <header className="travel-head">
-        <div className="eyebrow">Community</div>
+        <div className="eyebrow">Outings</div>
         <h1>See where the community is skiing</h1>
         <p className="muted">Real trips from Outside members: where they stayed, what they skied and the tips they'd tell a friend.</p>
       </header>
