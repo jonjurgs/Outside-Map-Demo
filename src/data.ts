@@ -12,6 +12,7 @@ export type User = {
   followers: number
   days: number
   places: string[]
+  points?: number // community points: earned for pins, outings, helpful tips and reviews
   editor?: boolean // Outside editor: EDITOR badge + yellow card header, pinned first in the tray
 }
 
@@ -20,19 +21,19 @@ const av = (n: number) => `img/avatars/a${n}.jpg`
 const initials = (name: string, bg: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="${bg}"/><text x="40" y="50" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">${name.split(' ').map(w => w[0]).join('')}</text></svg>`)
 
 export const users: Record<string, User> = {
-  alex: { id: 'alex', name: 'Alex Robinson', handle: 'alexr', avatar: av(4), pass: 'Epic Pass', home: 'Park City', bio: 'Skier, occasional snowboarder, summer mountain biker. Always chasing first chair.', following: 128, followers: 342, days: 41, places: ['Park City', 'Deer Valley', 'Alta', 'Snowbird', 'Jackson Hole'] },
-  jess: { id: 'jess', name: 'Jess Morgan', handle: 'jessm', avatar: av(6), pass: 'Epic Pass', home: 'Park City', bio: 'Ski trips with the family, always hunting the best après spot and a slopeside bed.', following: 211, followers: 1290, days: 33, places: ['Park City', 'Deer Valley', 'Vail', 'Whistler'] },
-  sam: { id: 'sam', name: 'Sam Diaz', handle: 'samd', avatar: av(1), pass: 'Epic Pass', home: 'Salt Lake City', bio: 'Snowboarder. Park laps and pow days.', following: 87, followers: 156, days: 52, places: ['Park City', 'Brighton'] },
-  maya: { id: 'maya', name: 'Maya Chen', handle: 'mayac', avatar: av(2), pass: 'Ikon Pass', home: 'Denver', bio: 'Tree skiing and good coffee.', following: 64, followers: 210, days: 28, places: ['Park City', 'Alta'] },
-  dan: { id: 'dan', name: 'Dan Brooks', handle: 'danb', avatar: av(3), pass: 'Day ticket', home: 'Chicago', bio: 'Once-a-year ski trip with the crew.', following: 40, followers: 38, days: 6, places: ['Park City'] },
-  lee: { id: 'lee', name: 'Lee Walsh', handle: 'leew', avatar: av(5), pass: 'Epic Pass', home: 'Park City', bio: 'Local. Groomers at 9, tram laps at Snowbird on weekends.', following: 300, followers: 820, days: 74, places: ['Park City', 'Snowbird'] },
-  jamie: { id: 'jamie', name: 'Jamie Aranoff', handle: 'jamiea', avatar: 'img/avatars/editor-jamie.jpg', pass: 'SKI Magazine editor', home: 'Boulder', bio: 'Editor at SKI Magazine. Reviews resorts across the West, one first chair at a time.', following: 410, followers: 18400, days: 96, places: ['Park City', 'Deer Valley', 'Jackson Hole', 'Mammoth', 'Vail'], editor: true },
-  kai: { id: 'kai', name: 'Kai Nakamura', handle: 'kain', avatar: av(7), pass: 'Ikon Pass', home: 'Jackson, WY', bio: 'Tram laps, couloirs and long skin tracks.', following: 190, followers: 2140, days: 81, places: ['Jackson Hole', 'Grand Targhee', 'Big Sky'] },
-  rosa: { id: 'rosa', name: 'Rosa Alvarez', handle: 'rosaa', avatar: av(8), pass: 'Ikon Pass', home: 'Mammoth Lakes, CA', bio: 'Spring corn, sunny decks and the occasional backcountry tour.', following: 156, followers: 980, days: 58, places: ['Mammoth', 'June Mountain', 'Palisades Tahoe'] },
-  ben: { id: 'ben', name: 'Ben Okafor', handle: 'beno', avatar: initials('Ben Okafor', '#2F6FE4'), pass: 'Epic Pass', home: 'Vail, CO', bio: 'Ski patroller on my days off. Back bowls forever.', following: 98, followers: 640, days: 67, places: ['Vail', 'Beaver Creek', 'Breckenridge'] },
-  tess: { id: 'tess', name: 'Tess Lindqvist', handle: 'tessl', avatar: initials('Tess Lindqvist', '#D93C73'), pass: 'Mountain Collective', home: 'Bozeman, MT', bio: 'Cabin weekends and big mountain days.', following: 75, followers: 310, days: 39, places: ['Big Sky', 'Telluride'] },
-  omar: { id: 'omar', name: 'Omar Haddad', handle: 'omarh', avatar: initials('Omar Haddad', '#0E7C86'), pass: 'Epic Pass', home: 'Denver, CO', bio: 'Weekend warrior. I-70 traffic survivor.', following: 51, followers: 72, days: 15, places: ['Breckenridge', 'Vail'] },
-  nia: { id: 'nia', name: 'Nia Ford', handle: 'niaf', avatar: av(0), pass: 'Epic Pass', home: 'Austin', bio: 'Learning to ski, one green run at a time.', following: 22, followers: 19, days: 4, places: ['Park City'] },
+  alex: { id: 'alex', name: 'Alex Robinson', handle: 'alexr', avatar: av(4), pass: 'Epic Pass', home: 'Park City', bio: 'Skier, occasional snowboarder, summer mountain biker. Always chasing first chair.', following: 128, followers: 342, days: 41, places: ['Park City', 'Deer Valley', 'Alta', 'Snowbird', 'Jackson Hole'], points: 1240 },
+  jess: { id: 'jess', name: 'Jess Morgan', handle: 'jessm', avatar: av(6), pass: 'Epic Pass', home: 'Park City', bio: 'Ski trips with the family, always hunting the best après spot and a slopeside bed.', following: 211, followers: 1290, days: 33, places: ['Park City', 'Deer Valley', 'Vail', 'Whistler'], points: 2380 },
+  sam: { id: 'sam', name: 'Sam Diaz', handle: 'samd', avatar: av(1), pass: 'Epic Pass', home: 'Salt Lake City', bio: 'Snowboarder. Park laps and pow days.', following: 87, followers: 156, days: 52, places: ['Park City', 'Brighton'], points: 1610 },
+  maya: { id: 'maya', name: 'Maya Chen', handle: 'mayac', avatar: av(2), pass: 'Ikon Pass', home: 'Denver', bio: 'Tree skiing and good coffee.', following: 64, followers: 210, days: 28, places: ['Park City', 'Alta'], points: 920 },
+  dan: { id: 'dan', name: 'Dan Brooks', handle: 'danb', avatar: av(3), pass: 'Day ticket', home: 'Chicago', bio: 'Once-a-year ski trip with the crew.', following: 40, followers: 38, days: 6, places: ['Park City'], points: 310 },
+  lee: { id: 'lee', name: 'Lee Walsh', handle: 'leew', avatar: av(5), pass: 'Epic Pass', home: 'Park City', bio: 'Local. Groomers at 9, tram laps at Snowbird on weekends.', following: 300, followers: 820, days: 74, places: ['Park City', 'Snowbird'], points: 3150 },
+  jamie: { id: 'jamie', name: 'Jamie Aranoff', handle: 'jamiea', avatar: 'img/avatars/editor-jamie.jpg', pass: 'SKI Magazine editor', home: 'Boulder', bio: 'Editor at SKI Magazine. Reviews resorts across the West, one first chair at a time.', following: 410, followers: 18400, days: 96, places: ['Park City', 'Deer Valley', 'Jackson Hole', 'Mammoth', 'Vail'], editor: true, points: 5420 },
+  kai: { id: 'kai', name: 'Kai Nakamura', handle: 'kain', avatar: av(7), pass: 'Ikon Pass', home: 'Jackson, WY', bio: 'Tram laps, couloirs and long skin tracks.', following: 190, followers: 2140, days: 81, places: ['Jackson Hole', 'Grand Targhee', 'Big Sky'], points: 4080 },
+  rosa: { id: 'rosa', name: 'Rosa Alvarez', handle: 'rosaa', avatar: av(8), pass: 'Ikon Pass', home: 'Mammoth Lakes, CA', bio: 'Spring corn, sunny decks and the occasional backcountry tour.', following: 156, followers: 980, days: 58, places: ['Mammoth', 'June Mountain', 'Palisades Tahoe'], points: 2760 },
+  ben: { id: 'ben', name: 'Ben Okafor', handle: 'beno', avatar: initials('Ben Okafor', '#2F6FE4'), pass: 'Epic Pass', home: 'Vail, CO', bio: 'Ski patroller on my days off. Back bowls forever.', following: 98, followers: 640, days: 67, places: ['Vail', 'Beaver Creek', 'Breckenridge'], points: 1980 },
+  tess: { id: 'tess', name: 'Tess Lindqvist', handle: 'tessl', avatar: initials('Tess Lindqvist', '#D93C73'), pass: 'Mountain Collective', home: 'Bozeman, MT', bio: 'Cabin weekends and big mountain days.', following: 75, followers: 310, days: 39, places: ['Big Sky', 'Telluride'], points: 870 },
+  omar: { id: 'omar', name: 'Omar Haddad', handle: 'omarh', avatar: initials('Omar Haddad', '#0E7C86'), pass: 'Epic Pass', home: 'Denver, CO', bio: 'Weekend warrior. I-70 traffic survivor.', following: 51, followers: 72, days: 15, places: ['Breckenridge', 'Vail'], points: 540 },
+  nia: { id: 'nia', name: 'Nia Ford', handle: 'niaf', avatar: av(0), pass: 'Epic Pass', home: 'Austin', bio: 'Learning to ski, one green run at a time.', following: 22, followers: 19, days: 4, places: ['Park City'], points: 180 },
 }
 
 export type Pin = {
