@@ -4,6 +4,7 @@ import MapPage from './pages/MapPage'
 import ProfilePage from './pages/ProfilePage'
 import OutingPage from './pages/OutingPage'
 import TravelPage from './pages/TravelPage'
+import CommunityPage from './pages/CommunityPage'
 import { JoinModal } from './components/Modals'
 import { users } from './data'
 
@@ -23,7 +24,7 @@ function Nav() {
         <NavLink to="/" end>Map</NavLink>
         <NavLink to="/profile">Outings</NavLink>
         <NavLink to="/profile/gear">Gear</NavLink>
-        <NavLink to="/u/jess">Community</NavLink>
+        <NavLink to="/community">Community</NavLink>
         <NavLink to="/travel">Travel</NavLink>
       </nav>
       <div className="account">
@@ -77,6 +78,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<MapPage />} />
           <Route path="/travel" element={<TravelPage />} />
+          <Route path="/community" element={<CommunityPage />} />
           <Route path="/profile" element={<ProfilePage userId="alex" />} />
           <Route path="/profile/:tab" element={<ProfilePage userId="alex" />} />
           <Route path="/u/:userId" element={<ProfilePage />} />
