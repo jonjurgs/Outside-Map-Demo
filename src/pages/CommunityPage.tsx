@@ -108,7 +108,7 @@ export default function CommunityPage() {
                   </div>
                   <h3><Link to={`/outing/${o.id}`}>{o.title}</Link></h3>
                   <div className="loc"><Pin />{o.place}</div>
-                  <p className="small muted">{o.dates} · {o.tips} tips · shared {postedLabel(o.posted ?? 0).toLowerCase()}</p>
+                  <p className="small muted">{o.dates} · {o.tips} {o.tips === 1 ? 'tip' : 'tips'} · shared {postedLabel(o.posted ?? 0).toLowerCase()}</p>
                   {o.blurb && <p className="small quote">“{o.blurb}”</p>}
                   <div className="row" style={{ gap: 10 }}>
                     <Link className="btn primary" style={{ flex: 1 }} to={`/outing/${o.id}`}>View outing</Link>
@@ -154,7 +154,7 @@ export default function CommunityPage() {
                       <span className="small"><b>{u.name}</b>{u.editor && <EditorBadge />}</span>
                     </Link>
                     <div className="foot">
-                      <span className="xs muted">{o.dates} · {o.tips} tips</span>
+                      <span className="xs muted">{o.dates} · {o.tips} {o.tips === 1 ? 'tip' : 'tips'}</span>
                       {sort === 'recent'
                         ? <span className="xs muted">{postedLabel(o.posted ?? 0)}</span>
                         : <button className={'like-mini' + (on ? ' on' : '')} aria-pressed={on} aria-label="Like" onClick={() => toggleLike(likeKey(o))}>{on ? '♥' : '♡'} {k(likes(o))}</button>}
