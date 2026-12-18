@@ -519,3 +519,12 @@ a.member-tip:hover b { text-decoration: underline; }
   .gear-page .product-card .foot { flex-direction: column; align-items: flex-start; gap: 2px; }
   .gear-page .product-card .btn.block { font-size: 12px; padding: 8px 6px; }
 }
+/* ---------- Community points (Jon, Dec 18) ---------- */
+.nav .hi { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.nav .avatar.ringed { box-shadow: 0 0 0 2px var(--nav), 0 0 0 4px #e9e4d6; }
+.nav-points { color: #fff; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; white-space: nowrap; }
+.points-card { display: flex; flex-direction: column; gap: 2px; background: var(--nav); color: #fff; border-radius: 12px; padding: 10px 14px; }
+.points-card .pts { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.points-card .pts b { font-size: 22px; letter-spacing: 0; color: var(--accent); margin-right: 2px; }
+.points-card .muted { color: #c9c9c9; }
+@media (max-width: 900px) { .nav-points { font-size: 12px; letter-spacing: .04em; } }

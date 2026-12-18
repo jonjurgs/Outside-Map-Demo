@@ -33,8 +33,9 @@ function Nav() {
         </button>
         {loggedIn ? (
           <Link to="/profile" className="row" style={{ textDecoration: 'none', gap: 10 }}>
-            <span className="hi">Hi {me.name.split(' ')[0]}</span>
-            <img className="avatar" src={me.avatar} alt="" />
+            <span className="hi">Hi {me.name.split(' ')[0]}!</span>
+            <img className="avatar ringed" src={me.avatar} alt="" />
+            <span className="nav-points" title="Your community points">{(me.points ?? 0).toLocaleString()} pts</span>
           </Link>
         ) : (
           <>

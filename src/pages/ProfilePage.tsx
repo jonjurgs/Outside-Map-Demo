@@ -37,6 +37,10 @@ export default function ProfilePage({ userId: fixed }: { userId?: string }) {
         <h1>{u.name}</h1>
         <div className="small muted">@{u.handle} · Home mountain: {u.home}</div>
         {isMe && <button className="link" style={{ alignSelf: 'flex-start' }}>Edit profile</button>}
+        <div className="points-card" title="Points are earned for pins, outings, helpful tips and gear reviews">
+          <span className="pts"><b>{(u.points ?? 0).toLocaleString()}</b> pts</span>
+          <span className="xs muted">{isMe ? 'Earn points for pins, outings, helpful tips and gear reviews' : `${u.name.split(' ')[0]}'s community points`}</span>
+        </div>
         <p className="small muted" style={{ lineHeight: 1.5 }}>{u.bio}</p>
         <div className="counts">
           <div><b>{u.following}</b><span>Following</span></div>
